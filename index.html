@@ -1,1082 +1,731 @@
+```html  
 <!DOCTYPE html>  
 <html lang="zh-CN">  
 <head>  
 <meta charset="UTF-8">  
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">  
-<title>X - @Padfoot_Calista</title>  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>Abraxas's Phone</title>  
 <style>  
-  * {  
-    box-sizing: border-box;  
-    margin: 0;  
-    padding: 0;  
-    -webkit-tap-highlight-color: transparent;  
-    user-select: none;  
-  }  
-  
-  body {  
-    background-color: #0d0f12;  
-    display: flex;  
-    justify-content: center;  
-    align-items: center;  
-    min-height: 100vh;  
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;  
-    color: #e7e9ea;  
-  }  
-  
-  /* iOS App 容器 */  
-  .ios-container {  
-    width: 100%;  
-    max-width: 430px;  
-    height: 540px;  
-    max-height: 540px;  
-    background-color: #000000;  
-    border-radius: 28px;  
-    border: 1px solid #2f3336;  
-    display: flex;  
-    flex-direction: column;  
-    position: relative;  
-    overflow: hidden;  
-    box-shadow: 0 12px 36px rgba(0,0,0,0.7);  
-  }  
-  
-  /* 滚动主视图 */  
-  .view-scroll {  
-    flex: 1;  
-    overflow-y: auto;  
-    overflow-x: hidden;  
-    position: relative;  
-    -webkit-overflow-scrolling: touch;  
-  }  
-  .view-scroll::-webkit-scrollbar {  
-    width: 0px;  
-    display: none;  
-  }  
-  
-  /* 顶部导航条（iOS原生风格） */  
-  .ios-nav {  
-    position: sticky;  
-    top: 0;  
-    z-index: 50;  
-    background: rgba(0, 0, 0, 0.75);  
-    backdrop-filter: blur(15px);  
-    -webkit-backdrop-filter: blur(15px);  
-    height: 44px;  
-    display: flex;  
-    align-items: center;  
-    justify-content: space-between;  
-    padding: 0 14px;  
-    border-bottom: 0.5px solid rgba(255, 255, 255, 0.12);  
-  }  
-  .nav-btn {  
-    background: none;  
-    border: none;  
-    color: #e7e9ea;  
-    font-size: 15px;  
-    display: flex;  
-    align-items: center;  
-    gap: 4px;  
-    cursor: pointer;  
-  }  
-  .nav-title {  
-    font-size: 15px;  
-    font-weight: 700;  
-    color: #e7e9ea;  
-    text-align: center;  
-    line-height: 1.1;  
-  }  
-  .nav-sub {  
-    font-size: 11px;  
-    color: #71767b;  
-    font-weight: 400;  
-  }  
-  
-  /* 主页头部 */  
-  .profile-banner {  
-    width: 100%;  
-    height: 115px;  
-    background-color: #242429;  
-    position: relative;  
-    border-bottom: 1px solid #2f3336;  
-  }  
-  .banner-placeholder {  
-    width: 100%;  
-    height: 100%;  
-    display: flex;  
-    align-items: center;  
-    justify-content: center;  
-    font-size: 11px;  
-    color: #a4a9ad;  
-    padding: 10px;  
-    text-align: center;  
-    background: linear-gradient(135deg, #1b1c20 0%, #2f253a 100%);  
-  }  
-  
-  .profile-meta-wrap {  
-    padding: 0 14px 10px;  
-    position: relative;  
-  }  
-  .avatar-row {  
-    display: flex;  
-    justify-content: space-between;  
-    align-items: flex-end;  
-    margin-top: -36px;  
-    margin-bottom: 8px;  
-  }  
-  .avatar {  
-    width: 72px;  
-    height: 72px;  
-    border-radius: 50%;  
-    border: 3px solid #000;  
-    background: #1e1e24;  
-    overflow: hidden;  
-    position: relative;  
-    flex-shrink: 0;  
-  }  
-  .avatar-desc {  
-    width: 100%;  
-    height: 100%;  
-    display: flex;  
-    align-items: center;  
-    justify-content: center;  
-    font-size: 9px;  
-    color: #c9cdd2;  
-    text-align: center;  
-    padding: 4px;  
-    line-height: 1.1;  
-    background: #2a2035;  
-  }  
-  .edit-btn {  
-    background: #eff3f4;  
-    color: #0f1419;  
-    border: none;  
-    border-radius: 9999px;  
-    padding: 6px 14px;  
-    font-weight: 700;  
-    font-size: 13px;  
-    margin-bottom: 4px;  
-  }  
-  
-  .user-names {  
-    margin-bottom: 8px;  
-  }  
-  .display-name {  
-    font-size: 18px;  
-    font-weight: 800;  
-    display: flex;  
-    align-items: center;  
-    gap: 4px;  
-  }  
-  .username {  
-    font-size: 13px;  
-    color: #71767b;  
-  }  
-  .badge-tag {  
-    font-size: 10px;  
-    background: #9333ea;  
-    color: #fff;  
-    padding: 1px 5px;  
-    border-radius: 4px;  
-    font-weight: 600;  
-  }  
-  
-  .bio {  
-    font-size: 13px;  
-    line-height: 1.45;  
-    margin-bottom: 10px;  
-    color: #e7e9ea;  
-    white-space: pre-line;  
-  }  
-  .stats-row {  
-    display: flex;  
-    gap: 14px;  
-    font-size: 12px;  
-    color: #71767b;  
-    margin-bottom: 10px;  
-  }  
-  .stats-row span b {  
-    color: #e7e9ea;  
-  }  
-  
-  /* 选项卡 */  
-  .profile-tabs {  
-    display: flex;  
-    border-bottom: 0.5px solid #2f3336;  
-  }  
-  .tab-item {  
-    flex: 1;  
-    text-align: center;  
-    padding: 11px 0;  
-    font-size: 13px;  
-    font-weight: 700;  
-    color: #71767b;  
-    position: relative;  
-    cursor: pointer;  
-  }  
-  .tab-item.active {  
-    color: #e7e9ea;  
-  }  
-  .tab-item.active::after {  
-    content: '';  
-    position: absolute;  
-    bottom: 0;  
-    left: 25%;  
-    width: 50%;  
-    height: 3px;  
-    background-color: #9333ea;  
-    border-radius: 9999px;  
-  }  
-  
-  /* 帖子卡片样式 */  
-  .tweet-card {  
-    display: flex;  
-    padding: 12px 14px;  
-    border-bottom: 0.5px solid #2f3336;  
-    gap: 10px;  
-    cursor: pointer;  
-    transition: background-color 0.15s ease;  
-  }  
-  .tweet-card:active {  
-    background-color: #0c0d10;  
-  }  
-  .tweet-avatar {  
-    width: 38px;  
-    height: 38px;  
-    border-radius: 50%;  
-    background: #2a2035;  
-    font-size: 8px;  
-    display: flex;  
-    align-items: center;  
-    justify-content: center;  
-    text-align: center;  
-    flex-shrink: 0;  
-    color: #bfa8d8;  
-    line-height: 1;  
-  }  
-  .tweet-main {  
-    flex: 1;  
-    min-width: 0;  
-  }  
-  .tweet-header {  
-    display: flex;  
-    align-items: center;  
-    gap: 4px;  
-    font-size: 13px;  
-    margin-bottom: 3px;  
-    white-space: nowrap;  
-    overflow: hidden;  
-    text-overflow: ellipsis;  
-  }  
-  .tweet-author {  
-    font-weight: 700;  
-    color: #e7e9ea;  
-  }  
-  .tweet-handle-time {  
-    color: #71767b;  
-    font-size: 12px;  
-  }  
-  .tweet-text {  
-    font-size: 13px;  
-    line-height: 1.4;  
-    color: #e7e9ea;  
-    margin-bottom: 8px;  
-    word-break: break-word;  
-  }  
-  .img-placeholder {  
-    width: 100%;  
-    background-color: #1e2124;  
-    border-radius: 12px;  
-    padding: 12px;  
-    margin-bottom: 8px;  
-    display: flex;  
-    flex-direction: column;  
-    align-items: center;  
-    justify-content: center;  
-    border: 1px dashed #3a3f44;  
-    color: #9ba1a6;  
-    font-size: 11px;  
-    text-align: center;  
-    line-height: 1.35;  
-    min-height: 80px;  
-  }  
-  .img-placeholder i {  
-    font-size: 16px;  
-    margin-bottom: 4px;  
-    display: block;  
-    opacity: 0.7;  
-  }  
-  .tweet-actions {  
-    display: flex;  
-    justify-content: space-between;  
-    max-width: 280px;  
-    font-size: 11px;  
-    color: #71767b;  
-  }  
-  
-  /* 详情页专用覆盖层 */  
-  #detail-view {  
-    position: absolute;  
-    top: 0;  
-    left: 0;  
-    width: 100%;  
-    height: 100%;  
-    background: #000;  
-    z-index: 100;  
-    display: none;  
-    flex-direction: column;  
-  }  
-  .detail-content {  
-    flex: 1;  
-    overflow-y: auto;  
-    padding: 14px;  
-  }  
-  .detail-content::-webkit-scrollbar {  
-    display: none;  
-  }  
-  .detail-author-row {  
-    display: flex;  
-    gap: 10px;  
-    align-items: center;  
-    margin-bottom: 12px;  
-  }  
-  .detail-text {  
-    font-size: 15px;  
-    line-height: 1.5;  
-    color: #e7e9ea;  
-    margin-bottom: 12px;  
-    word-break: break-word;  
-  }  
-  .detail-date {  
-    font-size: 12px;  
-    color: #71767b;  
-    padding-bottom: 12px;  
-    border-bottom: 0.5px solid #2f3336;  
-    margin-bottom: 12px;  
-  }  
-  .comments-section-title {  
-    font-size: 14px;  
-    font-weight: 700;  
-    padding-bottom: 8px;  
-    border-bottom: 0.5px solid #2f3336;  
-    margin-bottom: 10px;  
-    color: #a855f7;  
-  }  
-  
-  /* 评论样式 */  
-  .comment-item {  
-    display: flex;  
-    gap: 9px;  
-    padding: 10px 0;  
-    border-bottom: 0.5px solid #1f2226;  
-  }  
-  .comment-avatar {  
-    width: 32px;  
-    height: 32px;  
-    border-radius: 50%;  
-    background: #212429;  
-    flex-shrink: 0;  
-    display: flex;  
-    align-items: center;  
-    justify-content: center;  
-    font-size: 9px;  
-    color: #9ba1a6;  
-    font-weight: 600;  
-  }  
-  .comment-avatar.char-avatar {  
-    background: #3b1b59;  
-    color: #d8b4fe;  
-  }  
-  .comment-body {  
-    flex: 1;  
-    min-width: 0;  
-  }  
-  .comment-user {  
-    font-size: 12px;  
-    font-weight: 700;  
-    margin-bottom: 2px;  
-    display: flex;  
-    align-items: center;  
-    gap: 4px;  
-  }  
-  .comment-text {  
-    font-size: 12.5px;  
-    line-height: 1.4;  
-    color: #d1d5db;  
-    word-break: break-word;  
-  }  
-  .comment-reply-box {  
-    margin-top: 6px;  
-    padding: 8px 10px;  
-    background: #120d1a;  
-    border-left: 2px solid #9333ea;  
-    border-radius: 4px;  
-  }  
-  .comment-reply-user {  
-    font-size: 11px;  
-    font-weight: 700;  
-    color: #c084fc;  
-    margin-bottom: 2px;  
-  }  
-  .comment-reply-text {  
-    font-size: 12px;  
-    color: #e9d5ff;  
-    line-height: 1.35;  
-  }  
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}  
+body{background:#0a0c10;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:10px;}  
+#phone-case{width:100%;max-width:450px;height:620px;background:#050709;border-radius:40px;box-shadow:0 0 0 2px #1e2630,0 20px 50px rgba(0,0,0,0.8),inset 0 0 10px rgba(0,0,0,0.9);position:relative;overflow:hidden;border:8px solid #0d1217;display:flex;flex-direction:column;}  
+#status-bar{height:24px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;font-size:11px;color:#c8d1dc;z-index:999;font-weight:600;letter-spacing:0.5px;}  
+.bar-icons{display:flex;gap:5px;align-items:center;}  
+.svg-icon{width:12px;height:12px;fill:#c8d1dc;}  
+#screen{flex:1;position:relative;overflow:hidden;background:#0d1117;}  
+.page{position:absolute;top:0;left:0;width:100%;height:100%;display:none;flex-direction:column;opacity:0;transition:opacity 0.25s ease,transform 0.25s ease;}  
+.page.active{display:flex;opacity:1;transform:scale(1);}  
+#lock-screen{background:radial-gradient(circle at 50% 30%,#16202c 0%,#080b0f 100%);color:#e6edf3;padding:30px 20px 20px;justify-content:space-between;align-items:center;}  
+.lock-time{font-size:56px;font-weight:200;letter-spacing:-1px;text-align:center;line-height:1;margin-top:10px;}  
+.lock-date{font-size:13px;color:#8b949e;text-align:center;margin-top:6px;letter-spacing:0.5px;}  
+.notif-box{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:20px;}  
+.notif-card{background:rgba(22,27,34,0.75);backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:10px 14px;cursor:pointer;}  
+.notif-header{display:flex;justify-content:space-between;font-size:10px;color:#8b949e;margin-bottom:4px;}  
+.notif-title{font-size:12px;font-weight:600;color:#f0f6fc;}  
+.notif-body{font-size:11px;color:#c9d1d9;margin-top:2px;line-height:1.3;}  
+.passcode-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:210px;margin:10px auto;}  
+.key-btn{width:55px;height:55px;border-radius:50%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#f0f6fc;font-size:18px;display:flex;justify-content:center;align-items:center;cursor:pointer;}  
+.key-btn:active{background:rgba(255,255,255,0.2);}  
+.dots{display:flex;gap:10px;justify-content:center;margin-bottom:12px;}  
+.dot{width:8px;height:8px;border-radius:50%;border:1px solid #8b949e;}  
+.dot.filled{background:#f0f6fc;border-color:#f0f6fc;}  
+.lock-actions{display:flex;justify-content:space-between;width:100%;font-size:11px;color:#58a6ff;padding:0 10px;}  
+#home-screen{background:#090d12;padding:12px 16px;overflow-y:auto;justify-content:flex-start;gap:14px;}  
+.widget-card{background:linear-gradient(135deg,#131922,#0d1117);border:1px solid rgba(88,166,255,0.15);border-radius:18px;padding:12px 14px;position:relative;}  
+.widget-title{font-size:10px;font-weight:700;color:#58a6ff;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}  
+.widget-item{font-size:11px;color:#c9d1d9;line-height:1.4;display:flex;align-items:center;gap:6px;}  
+.widget-sub{font-size:10px;color:#6e7681;margin-top:2px;}  
+.app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px;margin-top:4px;}  
+.app-icon-wrap{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;position:relative;}  
+.app-icon{width:52px;height:52px;border-radius:13px;display:flex;justify-content:center;align-items:center;background:#161b22;border:1px solid rgba(255,255,255,0.08);position:relative;box-shadow:0 4px 10px rgba(0,0,0,0.3);}  
+.app-icon svg{width:24px;height:24px;}  
+.badge{position:absolute;top:-3px;right:-3px;background:#f85149;color:#fff;font-size:9px;font-weight:700;border-radius:8px;padding:1px 5px;min-width:14px;text-align:center;}  
+.app-name{font-size:10px;color:#8b949e;text-align:center;}  
+.dock-bar{margin-top:auto;background:rgba(22,27,34,0.6);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.08);border-radius:24px;display:flex;justify-content:space-around;padding:10px 8px;margin-bottom:8px;}  
+.home-bar{width:120px;height:4px;background:#484f58;border-radius:2px;margin:4px auto 2px;cursor:pointer;}  
+.app-view{background:#0d1117;color:#c9d1d9;display:flex;flex-direction:column;}  
+.app-header{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #21262d;background:#161b22;}  
+.back-btn{display:flex;align-items:center;gap:4px;font-size:12px;color:#58a6ff;cursor:pointer;background:none;border:none;}  
+.app-header-title{font-size:13px;font-weight:600;color:#f0f6fc;}  
+.app-content{flex:1;overflow-y:auto;padding:12px;}  
+.chat-row{display:flex;gap:10px;padding:10px 6px;border-bottom:1px solid rgba(255,255,255,0.04);cursor:pointer;align-items:center;}  
+.chat-avatar{width:42px;height:42px;border-radius:10px;background:#21262d;display:flex;justify-content:center;align-items:center;font-size:12px;color:#8b949e;font-weight:bold;flex-shrink:0;}  
+.chat-info{flex:1;min-width:0;}  
+.chat-name-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;}  
+.chat-name{font-size:12px;font-weight:600;color:#f0f6fc;}  
+.chat-time{font-size:9px;color:#6e7681;}  
+.chat-snippet{font-size:11px;color:#8b949e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}  
+.draft-tag{color:#f85149;margin-right:2px;}  
+.bubble-list{display:flex;flex-direction:column;gap:10px;padding:8px 0;}  
+.bubble{max-width:78%;padding:8px 12px;border-radius:14px;font-size:11px;line-height:1.4;position:relative;}  
+.bubble.me{align-self:flex-end;background:#238636;color:#fff;border-bottom-right-radius:3px;}  
+.bubble.other{align-self:flex-start;background:#21262d;color:#c9d1d9;border-bottom-left-radius:3px;}  
+.bubble-time{font-size:8px;color:rgba(255,255,255,0.5);margin-top:3px;text-align:right;}  
+.draft-box{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:8px;margin-top:12px;}  
+.draft-title{font-size:10px;color:#f85149;font-weight:600;margin-bottom:4px;}  
+.draft-content{font-size:11px;color:#e6edf3;font-style:italic;}  
+.tab-row{display:flex;border-bottom:1px solid #21262d;background:#161b22;}  
+.tab-btn{flex:1;text-align:center;padding:8px 0;font-size:11px;color:#8b949e;cursor:pointer;border-bottom:2px solid transparent;}  
+.tab-btn.active{color:#58a6ff;border-color:#58a6ff;}  
+.album-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}  
+.photo-card{background:#161b22;border:1px solid #30363d;border-radius:10px;overflow:hidden;cursor:pointer;}  
+.photo-thumb{height:80px;background:#21262d;display:flex;align-items:center;justify-content:center;padding:8px;font-size:10px;color:#8b949e;text-align:center;line-height:1.3;}  
+.photo-meta{padding:6px 8px;font-size:9px;color:#6e7681;}  
+.detail-modal{position:absolute;top:0;left:0;width:100%;height:100%;background:#0d1117;display:none;flex-direction:column;z-index:20;}  
+.detail-modal.active{display:flex;}  
+.detail-img-desc{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:14px;font-size:11px;line-height:1.5;color:#e6edf3;margin-bottom:14px;}  
+.detail-quote{border-left:2px solid #58a6ff;padding-left:10px;font-size:11px;color:#8b949e;font-style:italic;line-height:1.4;}  
+.note-item{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;}  
+.note-item-title{font-size:12px;font-weight:600;color:#f0f6fc;margin-bottom:4px;}  
+.note-item-snippet{font-size:10px;color:#8b949e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}  
+.audio-card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:12px;margin-bottom:10px;}  
+.audio-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}  
+.audio-title{font-size:11px;font-weight:600;color:#f0f6fc;}  
+.audio-time{font-size:9px;color:#6e7681;}  
+.audio-progress{height:4px;background:#30363d;border-radius:2px;overflow:hidden;position:relative;cursor:pointer;margin-bottom:8px;}  
+.audio-bar{height:100%;width:0%;background:#58a6ff;transition:width 0.1s linear;}  
+.audio-btn{background:#238636;border:none;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;fill:#fff;}  
+.audio-trans{font-size:10px;color:#8b949e;line-height:1.4;background:rgba(0,0,0,0.2);padding:6px 8px;border-radius:6px;}  
+.bank-stat{display:flex;justify-content:space-between;padding:10px;background:#161b22;border-radius:10px;margin-bottom:10px;font-size:11px;}  
+.bank-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #21262d;font-size:10px;}  
+.feed-post{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px;margin-bottom:10px;}  
+.feed-header{display:flex;gap:8px;align-items:center;margin-bottom:6px;}  
+.feed-avatar{width:28px;height:28px;border-radius:50%;background:#30363d;}  
+.feed-name{font-size:11px;font-weight:600;color:#f0f6fc;}  
+.feed-desc{font-size:10px;color:#c9d1d9;line-height:1.4;margin-bottom:6px;}  
+.feed-time{font-size:9px;color:#6e7681;}  
+.toast{position:absolute;top:30px;left:50%;transform:translateX(-50%);background:#f85149;color:#fff;font-size:10px;padding:4px 12px;border-radius:12px;opacity:0;transition:opacity 0.2s ease;z-index:9999;pointer-events:none;}  
+.toast.show{opacity:1;}  
 </style>  
 </head>  
 <body>  
-  
-<div class="ios-container">  
-    
-  <!-- 滚动主体：个人主页视图 -->  
-  <div class="view-scroll" id="home-view">  
-    <!-- 顶部状态栏占位/顶栏 -->  
-    <div class="ios-nav">  
-      <button class="nav-btn">✕</button>  
-      <div>  
-        <div class="nav-title">Sirius B.</div>  
-        <div class="nav-sub">249 帖子</div>  
-      </div>  
-      <button class="nav-btn">•••</button>  
-    </div>  
-  
-    <!-- 背景 Banner -->  
-    <div class="profile-banner">  
-      <div class="banner-placeholder">  
-        [背景图：西里斯重型机车仪表盘，上面缠着一条卡利斯塔标志性的暗冷紫罗兰色发带，旁边刻着大写字母 C.A.M. & S.O.B.]  
-      </div>  
-    </div>  
-  
-    <!-- 个人信息 -->  
-    <div class="profile-meta-wrap">  
-      <div class="avatar-row">  
-        <div class="avatar">  
-          <div class="avatar-desc">[头像：下半脸自拍，咬着一只纯银紫水晶耳钉，桀骜锁骨微敞]</div>  
-        </div>  
-        <button class="edit-btn">关注中</button>  
-      </div>  
-  
-      <div class="user-names">  
-        <div class="display-name">  
-          🐾卡利斯塔的恶犬 <span class="badge-tag">强拒同梦</span>  
-        </div>  
-        <div class="username">@Padfoot_Calista</div>  
-      </div>  
-  
-      <div class="bio">  
-        「她的一切只准落在我眼里。」  
-        💍 家妻：卡利斯塔·阿梅希斯特·马尔福 (Calista A. Malfoy)  
-        🚫 极度恶心且强拒同梦/代入党/KY，见一个拉黑挂一个，别逼老子顺着网线过去砸你家玻璃。  
-        🏍️ 日常记录我和妻子的生活 | 约稿/设子/纯血贵族私有物分析  
-        📩 优质梦文画稿接单太太直接DM报价，预算无上限，只要求够像她、够涩、张力够足。  
-      </div>  
-  
-      <div class="stats-row">  
-        <span><b>1</b> 关注</span>  
-        <span><b>4,892</b> 关注者</span>  
-      </div>  
-    </div>  
-  
-    <!-- 选项卡 -->  
-    <div class="profile-tabs">  
-      <div class="tab-item active">帖子</div>  
-      <div class="tab-item">回复</div>  
-      <div class="tab-item">高亮</div>  
-      <div class="tab-item">媒体</div>  
-    </div>  
-  
-    <!-- 帖子流容器 -->  
-    <div id="posts-stream"></div>  
-  </div>  
-  
-  <!-- 帖子详情界面 (Detail Modal View) -->  
-  <div id="detail-view">  
-    <div class="ios-nav">  
-      <button class="nav-btn" onclick="closeDetail()">‹ 返回</button>  
-      <div class="nav-title">帖子</div>  
-      <div style="width: 30px;"></div>  
-    </div>  
-    <div class="detail-content" id="detail-dynamic-content">  
-      <!-- 动态注入 -->  
-    </div>  
-  </div>  
-  
+<div id="phone-case">  
+<div id="status-bar">  
+<span>03:14</span>  
+<div class="bar-icons">  
+<svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.32 19.63 10.61 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>  
+<svg class="svg-icon" viewBox="0 0 24 24"><path d="M2 17h20v2H2zm1.15-4.05L4 11.97V7c0-1.1.9-2 2-2h12c1.1 0 2 .9 2 2v4.97l.85.98c.47.54.16 1.05-.55 1.05H3.7c-.71 0-1.02-.51-.55-1.05z"/></svg>  
+<span style="font-size:9px">68%</span>  
 </div>  
-  
+</div>  
+<div id="screen">  
+<div id="toast" class="toast">密码错误</div>  
+<div id="lock-screen" class="page active">  
+<div>  
+<div class="lock-time">03:14</div>  
+<div class="lock-date">10月24日 星期日 | 霜降</div>  
+<div class="notif-box">  
+<div class="notif-card" onclick="quickUnlock()">  
+<div class="notif-header"><span>Gringotts Alert</span><span>4小时前</span></div>  
+<div class="notif-title">古灵阁金库变动通知</div>  
+<div class="notif-body">尾号0197账户向法国迪沃恩修道院转出定金200加隆。备注：金皮苹果树幼株保密协议违约保证金。</div>  
+</div>  
+<div class="notif-card" onclick="quickUnlock()">  
+<div class="notif-header"><span>WhatsApp</span><span>昨天 23:42</span></div>  
+<div class="notif-title">Alphard Black</div>  
+<div class="notif-body">听说你们在回廊吵翻了？她连你送的胸针都扔了？兄弟，要不要来三把扫帚喝两杯烈火威士忌？</div>  
+</div>  
+</div>  
+</div>  
+<div style="display:flex;flex-direction:column;align-items:center;">  
+<div style="font-size:10px;color:#8b949e;margin-bottom:8px;">输入4位密码 (提示: 骄傲的纪念日)</div>  
+<div class="dots" id="pass-dots">  
+<div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>  
+</div>  
+<div class="passcode-pad">  
+<div class="key-btn" onclick="pressKey('1')">1</div>  
+<div class="key-btn" onclick="pressKey('2')">2</div>  
+<div class="key-btn" onclick="pressKey('3')">3</div>  
+<div class="key-btn" onclick="pressKey('4')">4</div>  
+<div class="key-btn" onclick="pressKey('5')">5</div>  
+<div class="key-btn" onclick="pressKey('6')">6</div>  
+<div class="key-btn" onclick="pressKey('7')">7</div>  
+<div class="key-btn" onclick="pressKey('8')">8</div>  
+<div class="key-btn" onclick="pressKey('9')">9</div>  
+<div class="key-btn" style="font-size:10px" onclick="clearKey()">清除</div>  
+<div class="key-btn" onclick="pressKey('0')">0</div>  
+<div class="key-btn" style="font-size:10px;color:#f85149" onclick="delKey()">删除</div>  
+</div>  
+</div>  
+<div class="lock-actions">  
+<span onclick="alert('密码提示：她的生日（1216）')">获取提示</span>  
+<span onclick="quickUnlock()">跳过锁屏直接偷看 &gt;</span>  
+</div>  
+</div>  
+<div id="home-screen" class="page">  
+<div class="widget-card">  
+<div class="widget-title">SCHEDULE // 10.24</div>  
+<div class="widget-item"><span style="color:#58a6ff;">●</span> 15:00 魁地奇战术复盘（推迟，无状态）</div>  
+<div class="widget-item"><span style="color:#8b949e;">●</span> 斯拉格霍恩私信询问草药改良论文进度</div>  
+<div class="widget-sub">私密备忘：避开魔药学公共走廊第三拐角，她通常在那个时间去温室。</div>  
+</div>  
+<div class="app-grid">  
+<div class="app-icon-wrap" onclick="openApp('chat-app')">  
+<div class="app-icon" style="background:#1f2937;">  
+<svg viewBox="0 0 24 24" fill="#38ef7d"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>  
+<div class="badge">1</div>  
+</div>  
+<span class="app-name">信息</span>  
+</div>  
+<div class="app-icon-wrap" onclick="openApp('album-app')">  
+<div class="app-icon" style="background:#111827;">  
+<svg viewBox="0 0 24 24" fill="#60a5fa"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>  
+</div>  
+<span class="app-name">相册</span>  
+</div>  
+<div class="app-icon-wrap" onclick="openApp('notes-app')">  
+<div class="app-icon" style="background:#1f242c;">  
+<svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>  
+</div>  
+<span class="app-name">备忘录</span>  
+</div>  
+<div class="app-icon-wrap" onclick="openApp('voice-app')">  
+<div class="app-icon" style="background:#261820;">  
+<svg viewBox="0 0 24 24" fill="#f43f5e"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>  
+</div>  
+<span class="app-name">录音机</span>  
+</div>  
+<div class="app-icon-wrap" onclick="openApp('gringotts-app')">  
+<div class="app-icon" style="background:#1a231e;">  
+<svg viewBox="0 0 24 24" fill="#eab308"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>  
+</div>  
+<span class="app-name">古灵阁账目</span>  
+</div>  
+<div class="app-icon-wrap" onclick="openApp('quidditch-app')">  
+<div class="app-icon" style="background:#16242a;">  
+<svg viewBox="0 0 24 24" fill="#38bdf8"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>  
+</div>  
+<span class="app-name">球队管理</span>  
+</div>  
+</div>  
+<div class="dock-bar">  
+<div class="app-icon" style="width:44px;height:44px;background:#161b22;" onclick="openApp('chat-app')">  
+<svg viewBox="0 0 24 24" fill="#38ef7d" style="width:20px;height:20px;"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>  
+</div>  
+<div class="app-icon" style="width:44px;height:44px;background:#161b22;" onclick="openApp('notes-app')">  
+<svg viewBox="0 0 24 24" fill="#fbbf24" style="width:20px;height:20px;"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>  
+</div>  
+<div class="app-icon" style="width:44px;height:44px;background:#161b22;" onclick="openApp('album-app')">  
+<svg viewBox="0 0 24 24" fill="#60a5fa" style="width:20px;height:20px;"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>  
+</div>  
+<div class="app-icon" style="width:44px;height:44px;background:#161b22;" onclick="lockPhone()">  
+<svg viewBox="0 0 24 24" fill="#f85149" style="width:20px;height:20px;"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>  
+</div>  
+</div>  
+<div class="home-bar" onclick="lockPhone()"></div>  
+</div>  
+<div id="chat-app" class="page app-view">  
+<div class="app-header">  
+<button class="back-btn" onclick="showPage('home-screen')">&lt; 桌面</button>  
+<span class="app-header-title">信息</span>  
+<span style="font-size:11px;color:#58a6ff;">编辑</span>  
+</div>  
+<div class="tab-row">  
+<div class="tab-btn active" id="chat-tab-msg" onclick="switchChatTab('msg')">消息列表</div>  
+<div class="tab-btn" id="chat-tab-moment" onclick="switchChatTab('moment')">私密动态</div>  
+</div>  
+<div class="app-content" id="chat-list-container">  
+<div class="chat-row" onclick="openChatDetail('selena')">  
+<div class="chat-avatar" style="border:1px solid #58a6ff;color:#58a6ff;">SR</div>  
+<div class="chat-info">  
+<div class="chat-name-row">  
+<span class="chat-name">Selena <span style="font-size:9px;color:#8b949e;font-weight:normal;">[置顶]</span></span>  
+<span class="chat-time">昨天 22:15</span>  
+</div>  
+<div class="chat-snippet"><span class="draft-tag">[草稿]</span>如果你敢把那条钻石手链送给别人，罗齐尔，我保证...</div>  
+</div>  
+</div>  
+<div class="chat-row" onclick="openChatDetail('alphard')">  
+<div class="chat-avatar">AB</div>  
+<div class="chat-info">  
+<div class="chat-name-row">  
+<span class="chat-name">Alphard Black</span>  
+<span class="chat-time">昨天 23:42</span>  
+</div>  
+<div class="chat-snippet">听说你们在回廊吵翻了？她连你送的胸针都扔了？兄弟，要不要来三把扫帚...</div>  
+</div>  
+</div>  
+<div class="chat-row" onclick="openChatDetail('mother')">  
+<div class="chat-avatar">TM</div>  
+<div class="chat-info">  
+<div class="chat-name-row">  
+<span class="chat-name">母亲 (Thalia Malfoy)</span>  
+<span class="chat-time">前天 09:12</span>  
+</div>  
+<div class="chat-snippet">罗齐尔夫人昨天在茶会上提到了下个月的订婚宴首饰定制，阿布拉克萨斯，收敛你的傲慢。</div>  
+</div>  
+</div>  
+<div class="chat-row" onclick="openChatDetail('riddle')">  
+<div class="chat-avatar">TR</div>  
+<div class="chat-info">  
+<div class="chat-name-row">  
+<span class="chat-name">Tom Riddle</span>  
+<span class="chat-time">周五 18:30</span>  
+</div>  
+<div class="chat-snippet">斯派罗教授要的古代如尼文论证，周日前整理完交到级长室。别让私事耽误进度。</div>  
+</div>  
+</div>  
+</div>  
+<div class="app-content" id="chat-moment-container" style="display:none;">  
+<div class="feed-post">  
+<div class="feed-header">  
+<div class="feed-avatar" style="background:#238636;"></div>  
+<div>  
+<div class="feed-name">Abraxas Malfoy</div>  
+<div class="feed-time">今天 01:20 · 仅自己可见</div>  
+</div>  
+</div>  
+<div class="feed-desc">没有任何人值得马尔福在同一条走廊来回走上四遍。</div>  
+</div>  
+<div class="feed-post">  
+<div class="feed-header">  
+<div class="feed-avatar" style="background:#238636;"></div>  
+<div>  
+<div class="feed-name">Abraxas Malfoy</div>  
+<div class="feed-time">3周前 · 仅自己可见</div>  
+</div>  
+<div class="feed-desc">波斯猫确实是一种极度愚蠢且娇气的生物，和某些人一模一样。（配图：一只雪白波斯猫正趴在他黑色的羊绒外袍上睡觉，猫爪按着一枚刻着马尔福家徽的领带夹）</div>  
+</div>  
+</div>  
+<div class="home-bar" onclick="showPage('home-screen')"></div>  
+</div>  
+<div id="chat-detail-view" class="page app-view">  
+<div class="app-header">  
+<button class="back-btn" onclick="showPage('chat-app')">&lt; 返回</button>  
+<span class="app-header-title" id="chat-detail-title">对话</span>  
+<span style="font-size:10px;color:#8b949e;">•••</span>  
+</div>  
+<div class="app-content" id="chat-messages-inner"></div>  
+<div class="home-bar" onclick="showPage('home-screen')"></div>  
+</div>  
+<div id="album-app" class="page app-view">  
+<div class="app-header">  
+<button class="back-btn" onclick="showPage('home-screen')">&lt; 桌面</button>  
+<span class="app-header-title">相簿</span>  
+<span style="font-size:11px;color:#58a6ff;">选择</span>  
+</div>  
+<div class="tab-row">  
+<div class="tab-btn active" id="album-tab-all" onclick="switchAlbumTab('all')">所有照片 (14)</div>  
+<div class="tab-btn" id="album-tab-del" onclick="switchAlbumTab('del')">最近删除 (2)</div>  
+</div>  
+<div class="app-content">  
+<div class="album-grid" id="album-grid-content"></div>  
+</div>  
+<div class="home-bar" onclick="showPage('home-screen')"></div>  
+</div>  
+<div id="photo-detail-modal" class="detail-modal">  
+<div class="app-header">  
+<button class="back-btn" onclick="closePhotoDetail()">&lt; 返回相簿</button>  
+<span class="app-header-title">照片详情</span>  
+<span style="font-size:11px;color:#f85149;">删除</span>  
+</div>  
+<div class="app-content">  
+<div class="detail-img-desc" id="modal-img-desc"></div>  
+<div class="detail-quote" id="modal-img-quote"></div>  
+</div>  
+<div class="home-bar" onclick="closePhotoDetail()"></div>  
+</div>  
+<div id="notes-app" class="page app-view">  
+<div class="app-header">  
+<button class="back-btn" onclick="showPage('home-screen')">&lt; 桌面</button>  
+<span class="app-header-title">备忘录</span>  
+<span style="font-size:11px;color:#58a6ff;">新建</span>  
+</div>  
+<div class="app-content" id="notes-list-content"></div>  
+<div class="home-bar" onclick="showPage('home-screen')"></div>  
+</div>  
+<div id="note-detail-modal" class="detail-modal">  
+<div class="app-header">  
+<button class="back-btn" onclick="closeNoteDetail()">&lt; 备忘录</button>  
+<span class="app-header-title" id="note-modal-title">笔记</span>  
+<span style="font-size:11px;color:#58a6ff;">完成</span>  
+</div>  
+<div class="app-content">  
+<div style="font-size:10px;color:#6e7681;margin-bottom:10px;" id="note-modal-date"></div>  
+<div style="font-size:12px;color:#c9d1d9;line-height:1.6;white-space:pre-wrap;" id="note-modal-body"></div>  
+</div>  
+<div class="home-bar" onclick="closeNoteDetail()"></div>  
+</div>  
+<div id="voice-app" class="page app-view">  
+<div class="app-header">  
+<button class="back-btn" onclick="showPage('home-screen')">&lt; 桌面</button>  
+<span class="app-header-title">语音备忘录</span>  
+<span style="font-size:11px;color:#58a6ff;">编辑</span>  
+</div>  
+<div class="app-content">  
+<div class="audio-card">  
+<div class="audio-header">  
+<span class="audio-title">回廊私语_001.m4a</span>  
+<span class="audio-time">昨天 22:08</span>  
+</div>  
+<div class="audio-progress" onclick="playAudio(this, 1)">  
+<div class="audio-bar" id="audio-bar-1"></div>  
+</div>  
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">  
+<span style="font-size:9px;color:#6e7681;">0:14 / 0:14</span>  
+<button class="audio-btn" onclick="togglePlay(1)"><svg viewBox="0 0 24 24" style="width:12px;height:12px;"><path d="M8 5v14l11-7z"/></svg></button>  
+</div>  
+<div class="audio-trans">  
+【环境音：空旷石砌走廊的急促高跟鞋脚步声、风声、衣服摩擦声】<br>  
+录音转写：“……很好，塞莱娜，你最好记住你刚才说的每一个字。谁先回头谁就承认自己在乞求——”【随后是魔杖撞击石墙的清脆脆响与一声压抑的粗重喘息】  
+</div>  
+</div>  
+<div class="audio-card">  
+<div class="audio-header">  
+<span class="audio-title">法国来信复核_草稿.m4a</span>  
+<span class="audio-time">10月18日</span>  
+</div>  
+<div class="audio-progress" onclick="playAudio(this, 2)">  
+<div class="audio-bar" id="audio-bar-2"></div>  
+</div>  
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">  
+<span style="font-size:9px;color:#6e7681;">0:08 / 0:08</span>  
+<button class="audio-btn" onclick="togglePlay(2)"><svg viewBox="0 0 24 24" style="width:12px;height:12px;"><path d="M8 5v14l11-7z"/></svg></button>  
+</div>  
+<div class="audio-trans">  
+【背景音：羊皮纸翻动沙沙声、羽毛笔尖顿在桌面的敲击】<br>  
+录音转写：“修道院那株金皮苹果在移栽前需要用恒温咒维持……她嫌普通苹果酸，真是麻烦透顶的女人。”  
+</div>  
+</div>  
+</div>  
+<div class="home-bar" onclick="showPage('home-screen')"></div>  
+</div>  
+<div id="gringotts-app" class="page app-view">  
+<div class="app-header">  
+<button class="back-btn" onclick="showPage('home-screen')">&lt; 桌面</button>  
+<span class="app-header-title">古灵阁巫师银行</span>  
+<span style="font-size:10px;color:#eab308;">私密认证</span>  
+</div>  
+<div class="app-content">  
+<div class="bank-stat">  
+<div>  
+<div style="font-size:9px;color:#8b949e;">个人专属金库 (NO.0197)</div>  
+<div style="font-size:16px;font-weight:700;color:#f0f6fc;margin-top:2px;">38,420 G. 14 S.</div>  
+</div>  
+<div style="text-align:right;">  
+<div style="font-size:9px;color:#8b949e;">家族信托额度</div>  
+<div style="font-size:12px;color:#38ef7d;margin-top:4px;">无限期授权</div>  
+</div>  
+</div>  
+<div style="font-size:11px;font-weight:600;color:#f0f6fc;margin:12px 0 6px;">最近交易明细</div>  
+<div class="bank-row">  
+<div>  
+<div style="color:#f0f6fc;">法国普罗旺斯迪沃恩修道院</div>  
+<div style="font-size:8px;color:#6e7681;">昨天 23:10 · 跨境魔法汇兑</div>  
+</div>  
+<div style="color:#f85149;font-weight:600;">-200 G.</div>  
+</div>  
+<div class="bank-row">  
+<div>  
+<div style="color:#f0f6fc;">脱凡成衣店 (Twilfitt &amp; Tatting)</div>  
+<div style="font-size:8px;color:#6e7681;">10月15日 · 高定真丝披肩加急单</div>  
+</div>  
+<div style="color:#f85149;font-weight:600;">-45 G. 8 S.</div>  
+</div>  
+<div class="bank-row">  
+<div>  
+<div style="color:#f0f6fc;">博金-博克古董店</div>  
+<div style="font-size:8px;color:#6e7681;">10月02日 · 1743年纪念币意向订金</div>  
+</div>  
+<div style="color:#38ef7d;font-weight:600;">+70 G. (退还)</div>  
+</div>  
+<div class="bank-row">  
+<div>  
+<div style="color:#f0f6fc;">文人居羽毛笔专卖</div>  
+<div style="font-size:8px;color:#6e7681;">09月28日 · 纯银雕花墨水盒</div>  
+</div>  
+<div style="color:#f85149;font-weight:600;">-12 G.</div>  
+</div>  
+</div>  
+<div class="home-bar" onclick="showPage('home-screen')"></div>  
+</div>  
+<div id="quidditch-app" class="page app-view">  
+<div class="app-header">  
+<button class="back-btn" onclick="showPage('home-screen')">&lt; 桌面</button>  
+<span class="app-header-title">斯莱特林队务中枢</span>  
+<span style="font-size:11px;color:#38bdf8;">队长</span>  
+</div>  
+<div class="app-content">  
+<div class="widget-card" style="margin-bottom:12px;">  
+<div class="widget-title">首轮对阵表 // 11月第一周</div>  
+<div style="font-size:12px;font-weight:600;color:#f0f6fc;">斯莱特林 VS 格兰芬多</div>  
+<div style="font-size:10px;color:#8b949e;margin-top:4px;">追球手战术：封锁埃德加·博恩斯的左翼切入路线。找球手汤姆·里德尔独立巡航，不参与战术合练。</div>  
+</div>  
+<div style="font-size:11px;font-weight:600;color:#f0f6fc;margin-bottom:6px;">队长批注手记</div>  
+<div class="note-item">  
+<div class="note-item-title">看台视野观测点</div>  
+<div class="note-item-snippet">斯莱特林专属贵宾包厢第二排左侧视角最佳，没有风，能遮挡雨水。吩咐家养小精灵提前放好软垫和暖手炉。（划掉：她昨天说了绝不来看比赛）</div>  
+</div>  
+<div class="note-item">  
+<div class="note-item-title">扫帚护理油调配</div>  
+<div class="note-item-snippet">银箭五号尾翼需要龙血与银粉抛光。去找斯拉格霍恩拿高纯度配方。</div>  
+</div>  
+</div>  
+<div class="home-bar" onclick="showPage('home-screen')"></div>  
+</div>  
+</div>  
+</div>  
 <script>  
-// 数据源：严格按照西里斯人设与梦男设定定制的10个帖子  
-const postsData = [  
-  {  
-    id: 1,  
-    time: "10分钟前",  
-    text: "【置顶 / 长期高价约梦文】\n指路我和家妻卡利斯塔（Calista）。预算上不设封顶，金加隆还是英镑随便你开，只有一个要求：写出她的骨相和傲慢，以及在我面前彻底碎掉的反差。\n\n具体要求：\n1. 必须完全尊重我宝宝平时的纯血贵族神态，她习惯性微抬下巴、紫罗兰色眼睛冷漠睥睨看人的样子绝不能走样。\n2. 核心吃私下被我按在重型机车后座、或者在逼仄昏暗密道里被我逼着叫我名字的情感博弈。必须写出那种被我扯散真丝领口后，眼尾泛红、隐忍咬唇却不得不攀紧我后颈的哭腔与失控感。\n3. 重度拉扯、窒息占有欲、极致排他性。带车必须硬核且极具性张力，不回避直白骨肉接触，写出她肌肤上的冷香与老子的烈度。\n\n⚠️ 避雷警告：同梦/代入杂种敢来碰瓷试稿直接全网挂黑，连夜查你成分。只接文笔过硬的职业太太，带过往高傲大小姐案例私信。",  
-    imageDesc: "【图片：黑色羊皮纸手写提纲照片，字迹张扬狂草，压着一支昂贵的纯黑万宝龙钢笔，旁边扔着一条昂贵的紫罗兰丝绒颈带与机车钥匙】",  
-    stats: { replies: 14, retweets: 52, likes: 310 },  
-    comments: [  
-      {  
-        user: "詹姆没鹿角啦",  
-        handle: "@Prongs_Potter",  
-        avatar: "鹿",  
-        text: "笑死我了，大脚板你平时推特动态一口一个‘家妻’‘我老婆’、搞得像真领证了一样，怎么一到填约稿格式表格，还是老老实实写‘梦男梦女专区’啊？平时那股不可一世的劲儿呢？",  
-        reply: "滚蛋詹姆！老子那是为了防止那群迂腐写手搞不清委托分类拖延我拿到文的时间。等文写完了第一个拿去糊你脸上。"  
-      },  
-      {  
-        user: "雾港深处码字机",  
-        handle: "@DeepFog_Writer",  
-        avatar: "墨",  
-        text: "老师好！常年接高岭之花/纯血大小姐被恶犬死缠烂打的梦向委托！特别懂那种在庄园舞会暗处被狠狠掐腰咬耳朵、只能忍着颤抖不敢出声的性张力，字数1w+起接，已私信发车戏样例！",  
-        reply: "看了私信第一段，那个咬耳朵时她下意识想拔魔杖反击的描写很对味。定金已经打过去了，给你三倍，写不好后半段直接追杀你。"  
-      },  
-      {  
-        user: "白孔雀的羽毛",  
-        handle: "@Malfoy_Simp99",  
-        avatar: "羽",  
-        text: "卡利斯塔明明是不可亵渎的马尔福千金好吗？怎么可能被一个骑破烂机车的粗野流氓逼哭啊？这完全是在崩毁卡莉女神的人设满足自己的恶臭妄想……",  
-        reply: "哪来的同梦蟑螂跑来老子评论区犬吠？她高不高贵轮得到你在这儿指指点点？她被老子亲得浑身发抖抱紧我后背抓出红印的样子你这辈子都梦不到，杂种爬，已拉黑双向。"  
-      },  
-      {  
-        user: "莱姆斯看书喝茶",  
-        handle: "@Moony_RL",  
-        avatar: "书",  
-        text: "‘预算无上限’……西里斯，你上个月改装机车引擎的账单还没平，如果我没猜错，你这是把叔叔留下的金库券又砸进去了一大半？",  
-        reply: "花钱买我跟我宝宝的独家恋爱记录，天经地义。莱姆斯你少管，大不了今晚的火焰威士忌我买单。"  
-      },  
-      {  
-        user: "纯血研究员阿诺",  
-        handle: "@Pureblood_Obsessed",  
-        avatar: "研",  
-        text: "大大看我！我也特别喜欢卡莉宝贝！平时也经常梦她高贵冷艳但为我妥协的样子……我文笔绝美，保证甜虐交加！",  
-        reply: "‘也特别喜欢’？‘卡莉宝贝’？你算个什么东西也配这么叫她？点进你主页全是转发她的插画打卡，恶心死老子了。真当老子不查成分是吧？已截图挂黑名单，给爷滚远点。"  
-      },  
-      {  
-        user: "吃瓜群众小D",  
-        handle: "@GossipD",  
-        avatar: "瓜",  
-        text: "第5楼那个当场撞枪口上笑死我了，敢在恶犬西里斯面前自爆同梦属性，大脚板的排他雷达比傲罗侦测咒还敏感哈哈哈哈！",  
-        reply: "谁敢多看我妻子一眼都是在找死。懂规矩的就离远点。"  
-      },  
-      {  
-        user: "紫晶天花板画手K",  
-        handle: "@K_AmethystArt",  
-        avatar: "笔",  
-        text: "文我不行，不过老板你上周订的那张‘书房书架前逼迫对视’的全身双人彩插草图画好了，发你邮箱了，注意查收！",  
-        reply: "收到。她眼角的泪痣如果没画出冷感，今晚你就给我通宵改稿。"  
-      },  
-      {  
-        user: "夜行飞天扫帚",  
-        handle: "@BroomRider",  
-        avatar: "帚",  
-        text: "这占有欲简直绝了……要卡利斯塔是个活生生站在你面前的真人，真不敢想你得把人家锁在家里到什么地步。",  
-        reply: "锁在家里？老子会把她抱在怀里，机车骑到两百码带她逃离那群纯血木乃伊的规矩，她只会死死抱紧老子的腰。"  
-      },  
-      {  
-        user: "玫瑰废墟",  
-        handle: "@RoseRuins",  
-        avatar: "花",  
-        text: "接稿！主页有详细长篇排雷与文风展示，极其擅长写西卡这种宿命敌对又在暗中抵死缠绵的拉扯，绝对保密且永不公开。",  
-        reply: "‘永不公开’这四个字我很满意。只属于老子的东西不需要给外人看，私信发我协议。"  
-      },  
-      {  
-        user: "今天抓到黑狗了吗",  
-        handle: "@DogCatcher",  
-        avatar: "网",  
-        text: "每天来围观梦男破防现场，西里斯你真不考虑去圣芒戈挂个精神科看看这偏执狂倾向吗？",  
-        reply: "精神科治不好老子想操死自己妻子的念头。滚蛋。"  
-      }  
+let currentPass = '';  
+const correctPass = '1216';  
+function pressKey(num) {  
+  if (currentPass.length < 4) {  
+    currentPass += num;  
+    updateDots();  
+    if (currentPass.length === 4) {  
+      setTimeout(checkPass, 150);  
+    }  
+  }  
+}  
+function clearKey() { currentPass = ''; updateDots(); }  
+function delKey() { currentPass = currentPass.slice(0, -1); updateDots(); }  
+function updateDots() {  
+  const dots = document.querySelectorAll('#pass-dots .dot');  
+  dots.forEach((dot, idx) => {  
+    if (idx < currentPass.length) dot.classList.add('filled');  
+    else dot.classList.remove('filled');  
+  });  
+}  
+function showToast(msg) {  
+  const t = document.getElementById('toast');  
+  t.innerText = msg;  
+  t.classList.add('show');  
+  setTimeout(() => t.classList.remove('show'), 1500);  
+}  
+function checkPass() {  
+  if (currentPass === correctPass) {  
+    showPage('home-screen');  
+    currentPass = '';  
+    updateDots();  
+  } else {  
+    showToast('密码错误');  
+    currentPass = '';  
+    updateDots();  
+  }  
+}  
+function quickUnlock() { showPage('home-screen'); }  
+function lockPhone() { showPage('lock-screen'); currentPass = ''; updateDots(); }  
+function showPage(pageId) {  
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));  
+  const target = document.getElementById(pageId);  
+  if (target) target.classList.add('active');  
+}  
+function openApp(appId) { showPage(appId); }  
+function switchChatTab(tab) {  
+  const msgBtn = document.getElementById('chat-tab-msg');  
+  const momBtn = document.getElementById('chat-tab-moment');  
+  const msgBox = document.getElementById('chat-list-container');  
+  const momBox = document.getElementById('chat-moment-container');  
+  if (tab === 'msg') {  
+    msgBtn.classList.add('active');  
+    momBtn.classList.remove('active');  
+    msgBox.style.display = 'block';  
+    momBox.style.display = 'none';  
+  } else {  
+    momBtn.classList.add('active');  
+    msgBtn.classList.remove('active');  
+    msgBox.style.display = 'none';  
+    momBox.style.display = 'block';  
+  }  
+}  
+const chatData = {  
+  selena: {  
+    title: 'Selena Rozier',  
+    messages: [  
+      { sender: 'other', text: '马尔福，你那种高高在上的嘴脸到底要摆给谁看？我只是合乎礼节地接受一支开场舞！', time: '昨天 21:50' },  
+      { sender: 'me', text: '合乎礼节？全场都在盯着罗齐尔家大小姐和那个法国纯血调笑。你当我是摆在宴会厅角落的古董花瓶么？', time: '昨天 21:52' },  
+      { sender: 'other', text: '恶意揣测别人让你觉得很有优越感是吗？阿布拉克萨斯，你不可理喻。', time: '昨天 21:55' },  
+      { sender: 'me', text: '我不可理喻？你若懂得哪怕一点点马尔福伴侣的体面，就不会在那条裙子上挂满招摇的珍珠！', time: '昨天 21:58' },  
+      { sender: 'other', text: '既然马尔福少爷的体面这么脆弱——那我们分手！', time: '昨天 22:01' },  
+      { sender: 'me', text: '分手就分手。罗齐尔，希望你的骨气能撑到下个月的纯血晚宴。', time: '昨天 22:02' }  
+    ],  
+    draft: '如果你敢把那条钻石手链送给别人，罗齐尔，我保证会让整个斯莱特林看清楚谁才是先反悔的疯子。顺便，天气降温了，把你的窗户关紧。'  
+  },  
+  alphard: {  
+    title: 'Alphard Black',  
+    messages: [  
+      { sender: 'other', text: '听长廊巡逻的级长说，昨晚罗齐尔红着眼睛回休息室，你一个人在拐角站了半小时像尊滴水石兽。真的吹了？', time: '昨天 23:40' },  
+      { sender: 'other', text: '听说你们在回廊吵翻了？她连你送的胸针都扔了？兄弟，要不要来三把扫帚喝两杯烈火威士忌？', time: '昨天 23:42' },  
+      { sender: 'me', text: '管好你自己的魔杖，布莱克。还有，如果再让我听见你在公共休息室胡言乱语，下场训练你就去替高尔挡游走球。', time: '今天 00:15' },  
+      { sender: 'other', text: '啧，嘴硬。你那套1743年的世界杯纪念币还想不想要了？想谈就拿好脾气来换。', time: '今天 00:18' }  
     ]  
   },  
-  {  
-    id: 2,  
-    time: "4小时前",  
-    text: "耗了三个通宵，用混淆咒和最高精度的图形魔法把官方立绘缝合到老子自拍上了。谁敢说光影不合？这分明就是天生一对。看看她侧过脸看老子的眼神，表面上是嫌弃我领口不整齐，实际上眼睫毛都在抖，根本舍不得移开视线。",  
-    imageDesc: "【图片：高精度双人合成照。西里斯穿着朋克黑皮衣靠在老旧机车旁，桀骜挑眉；卡利斯塔一身精致奢华的银绿织锦长裙优雅侧立，紫罗兰色美眸带着矜贵与嫌弃，两人的肩膀严丝合缝紧贴在一起】",  
-    stats: { replies: 5, retweets: 18, likes: 142 },  
-    comments: [  
-      {  
-        user: "技术宅小巫师",  
-        handle: "@MagicPhoto",  
-        avatar: "镜",  
-        text: "卧槽这阴影过渡和发丝交缠的处理绝了，博主你这P图技术已经出神入化了吧！",  
-        reply: "为了让我和卡莉同框，老子把那本老旧的变色显影符咒书翻烂了三遍。"  
-      },  
-      {  
-        user: "詹姆没鹿角啦",  
-        handle: "@Prongs_Potter",  
-        avatar: "鹿",  
-        text: "你知不知道你现在像个拿着麻瓜杂志剪贴报纸的变态狂？",  
-        reply: "嫉妒老子有这么漂亮的妻子就直说，莉莉理你了吗今天？"  
-      },  
-      {  
-        user: "纯血小姐迷妹",  
-        handle: "@Calista_Fans",  
-        avatar: "紫",  
-        text: "虽然我是单推……但不得不说你俩站一起这颜值冲击力真的好强，高傲大小姐配不良恶犬少爷……",  
-        reply: "会说话就多说点，单推可以留着，别让我看见你发表任何想娶她的言论。"  
-      },  
-      {  
-        user: "不愿透露姓名的马尔福信徒",  
-        handle: "@Pure_Snake",  
-        avatar: "蛇",  
-        text: "真恶心，马尔福家的高岭之花被你这种格兰芬多叛徒意淫……",  
-        reply: "老子不仅意淫，老子还要在每一个梦里把她吻到窒息，气死你们这帮纯血老僵尸。"  
-      },  
-      {  
-        user: "吃土少女阿雀",  
-        handle: "@Sparrow_1",  
-        avatar: "雀",  
-        text: "卡莉这套礼服的官方原画冷到不行，在你这张图里看起来居然真的像被你气得脸颊泛红……神仙脑补！",  
-        reply: "那是因为老子太了解她了，她一害羞耳朵尖就会泛粉，只是被铂金色头发挡住了。"  
-      }  
+  mother: {  
+    title: '母亲 (Thalia Malfoy)',  
+    messages: [  
+      { sender: 'other', text: '阿布拉克萨斯，下个月圣芒戈的赞助名单已经拟定。我希望在随行的晚宴名单上看到塞莱娜的名字。', time: '前天 09:00' },  
+      { sender: 'other', text: '罗齐尔夫人昨天在茶会上提到了下个月的订婚宴首饰定制，阿布拉克萨斯，收敛你的傲慢。', time: '前天 09:12' },  
+      { sender: 'me', text: '我知道了，母亲。我会处理好。', time: '前天 12:40' }  
     ]  
   },  
-  {  
-    id: 3,  
-    time: "昨天 23:15",  
-    text: "定制的1/4 BJD卡利斯塔接回家了。眼珠找手作娘换了整整四批，才做出这种被水洗过一样冰冷通透的紫罗兰宝石色泽。身上的每一件复古束腰长裙都是老子找萨维尔街老裁缝纯手工定织的。今晚谁也别敲我门，老子要亲手给她梳长发，梳到每一根发丝都服服帖帖吻在她腰上。",  
-    imageDesc: "【图片：暗黑丝绒软垫上，极其华丽绝美的卡利斯塔BJD人偶优雅倚坐，铂金及腰长发如瀑，西里斯骨节分明的大手正拿着一把雕花银梳，专注而病态地拢起一缕长发】",  
-    stats: { replies: 6, retweets: 24, likes: 219 },  
-    comments: [  
-      {  
-        user: "娃圈老母亲",  
-        handle: "@BJD_Lover",  
-        avatar: "偶",  
-        text: "天哪这眼珠的通透度！还有这身真丝重工刺绣……这只卡莉娃造价绝对破五位数了吧！西里斯太舍得给老婆花钱了！",  
-        reply: "只要是我妻子用的，全都要最好的。这眼珠是用纯紫水晶薄片抛光做出来的。"  
-      },  
-      {  
-        user: "路过的幽灵",  
-        handle: "@Ghost_9",  
-        avatar: "魂",  
-        text: "博主的手看起来好苏……但对着一个娃娃深情款款梳头，帅哥你真的有点变态（褒义）。",  
-        reply: "闭嘴。这是家妻在人间的化身，碰一下掉根头发老子都要杀人。"  
-      },  
-      {  
-        user: "卡莉正统老公在此",  
-        handle: "@Malfoy_Husband",  
-        avatar: "杂",  
-        text: "笑死，买个破娃娃就在这儿装什么深情，卡莉是我老婆谢谢！",  
-        reply: "同梦杂碎还敢主动跳脸？你号没了，十分钟内不删推老子开小号全网屠你广场。"  
-      },  
-      {  
-        user: "莱姆斯看书喝茶",  
-        handle: "@Moony_RL",  
-        avatar: "书",  
-        text: "难怪你上周问我防潮咒怎么能永久固定在织物上……原来是用在人偶衣服上。",  
-        reply: "不然呢？受潮了弄脏我宝宝的裙摆怎么办？你那瓶特制护理油下周再借我用用。"  
-      },  
-      {  
-        user: "紫罗兰梦境",  
-        handle: "@Violet_Dream",  
-        avatar: "梦",  
-        text: "求问大脚板，娃平时睡觉是放在盒子里还是……？",  
-        reply: "放在老子枕头旁边。每天睁眼闭眼都必须第一时间看见她。"  
-      }  
-    ]  
-  },  
-  {  
-    id: 4,  
-    time: "2天前",  
-    text: "【逐帧病态剖析】官方最新发布的角色PV，在1分42秒处，被问及‘是否会顺从家族联姻安排’时，卡莉的手指无意识地碰了三次回旋发簪（见图3红圈）。\n\n这绝对不是官方随手画的！纯血规矩里只有极度焦虑且渴望熟悉气味压制情绪时，才会有这种潜意识的小动作。她那时候绝对在脑子里疯狂想念老子身上的皮革和烟草味。她傲慢的假面早就被我撕烂了，她除了老子谁都不想嫁。",  
-    imageDesc: "【图片：九宫格高清PV逐帧截图。特写镜头聚焦在卡利斯塔修长白皙、戴着细银戒的手指上，正微微收紧按压在紫水晶发簪边缘，旁边附带密密麻麻的手写红字心理分析批注】",  
-    stats: { replies: 5, retweets: 33, likes: 280 },  
-    comments: [  
-      {  
-        user: "显微镜追番人",  
-        handle: "@Detail_Finder",  
-        avatar: "镜",  
-        text: "卧槽……如果不放大慢放十倍根本看不清手指按了三次！大脚板你这观察力真的比雷达还离谱啊！",  
-        reply: "她的每一个呼吸频率和指尖弧度，老子早就刻进脑子里了。"  
-      },  
-      {  
-        user: "詹姆没鹿角啦",  
-        handle: "@Prongs_Potter",  
-        avatar: "鹿",  
-        text: "虽然但是，大脚板，画师可能只是手滑多画了两个中间帧……",  
-        reply: "詹姆你懂个屁的浪漫与微表情。不准抹黑我妻子对老子的心电感应。"  
-      },  
-      {  
-        user: "卡利斯塔单推人",  
-        handle: "@Calista_Only",  
-        avatar: "单",  
-        text: "虽然知道你是强拒同梦的疯批，但这波心理分析居然把我看信了……大小姐那种隐忍克制的矜持感真的绝。",  
-        reply: "算你识相。她这份矜持只会为了我一个人失控。"  
-      },  
-      {  
-        user: "黑魔标记爱好者",  
-        handle: "@DarkMark_Fan",  
-        avatar: "蛇",  
-        text: "妄想症晚期，马尔福大小姐只会遵循纯血荣耀，怎么可能看上格兰芬多的狂犬。",  
-        reply: "她看没看上老子不需要向你这种躲在阴沟里的老鼠汇报，滚。"  
-      },  
-      {  
-        user: "夜猫子小琳",  
-        handle: "@Lin_Night",  
-        avatar: "猫",  
-        text: "这种‘我知道你一切小秘密并且只属于我’的偏执感，真的太香了……求博主多发点分析！",  
-        reply: "下周扒她那对紫罗兰耳坠在见到我时是怎么晃动的。想看的自备止血药。"  
-      }  
-    ]  
-  },  
-  {  
-    id: 5,  
-    time: "3天前",  
-    text: "全巫师界限量三枚的纯银卡利斯塔纪念徽章终于到了。前任卖家居然敢直接裸放把它暴露在潮湿阳光下？拿到手老子用专业养护油擦拭了整整四十分钟。现在它在老子床头正上方最显眼的位置，刻着她的眼睛。警告所有来我房间的家伙，谁敢用手摸一下，直接剁手。",  
-    imageDesc: "【图片：纯黑沉香木防尘盒中，静静躺着一枚雕刻精细绝伦的纯银立体徽章，少女清冷的紫罗兰双眸嵌着极细碎的宝石微光，旁边立着字迹凶戾的便利贴：“摸者死”】",  
-    stats: { replies: 5, retweets: 15, likes: 198 },  
-    comments: [  
-      {  
-        user: "徽章收集狂魔",  
-        handle: "@Badge_Collector",  
-        avatar: "章",  
-        text: "天啊这枚特限量编号是001吧！当时官方抽选几十万人抢，居然被你收到了！到底花了多少加隆啊？！",  
-        reply: "六位数的溢价而已，能把她迎回家，这点钱连老子的一辆机车轮毂都比不上。"  
-      },  
-      {  
-        user: "同梦滚出克",  
-        handle: "@Anti_Calista_Simp",  
-        avatar: "火",  
-        text: "支持博主！前几天有个同梦贱人在二手平台也想抢这个徽章，听说直接被大脚板拍双倍价格截胡了，太爽了！",  
-        reply: "那只臭虫也配碰我妻子的周边？只要我在，所有珍品卡莉谷子绝不会流到任何同梦手里。"  
-      },  
-      {  
-        user: "詹姆没鹿角啦",  
-        handle: "@Prongs_Potter",  
-        avatar: "鹿",  
-        text: "‘摸者死’……昨天彼得进你屋拿飞天扫帚抛光剂差点吓尿裤子，以为你下了什么恶咒。",  
-        reply: "我没下夺命咒就算看在四人组的面子上了，叫他以后走路离我床头三米远。"  
-      },  
-      {  
-        user: "卡莉的紫色丝袜",  
-        handle: "@Creepy_Fan",  
-        avatar: "袜",  
-        text: "我也好想摸摸这枚徽章上的眼睛啊，女神太美了……",  
-        reply: "低俗恶心的ID，带着你的污言秽语滚进黑名单。见一次砍你一次。"  
-      },  
-      {  
-        user: "银绿交织",  
-        handle: "@Silver_Green",  
-        avatar: "绿",  
-        text: "保养得真好，银饰一点氧化都没有，通透得像她本人的气质一样。",  
-        reply: "每天睡前擦一遍，这叫家庭义务。"  
-      }  
-    ]  
-  },  
-  {  
-    id: 6,  
-    time: "4天前 02:40",  
-    text: "半夜闻着定制的同名冷香根本睡不着。\n雪松、冬日冷杉，还有后调那一丝微甜又致命的紫罗兰香气。闭上眼就是她穿着丝质睡袍坐在马尔福庄园窗台前审视老子的神情。真想现在就撕开这层体面的距离，把这只骄傲的白孔雀狠狠扣在冷冰冰的大理石长桌上，掰过她的下巴，咬住她的脖颈，逼她带着哭腔在老子耳边一遍遍承认——她到底是谁的女人。",  
-    imageDesc: "【图片：昏暗朦胧的暖黄灯光下，凌乱深黑的床单。西里斯那只青筋凸起、戴着银质骷髅指环的大手，正死死握着一瓶剔透的紫罗兰色定制香水瓶，背景满是性感而压抑的侵略感】",  
-    stats: { replies: 7, retweets: 48, likes: 512 },  
-    comments: [  
-      {  
-        user: "深夜搞瑟瑟bot",  
-        handle: "@NSFW_Bot",  
-        avatar: "月",  
-        text: "嘶……凌晨两点半的疯犬发情文学！这性张力简直要从屏幕溢出来了，‘大理石长桌’那段好辣！",  
-        reply: "老子只是在陈述早晚要发生的既定事实。别在这儿起哄。"  
-      },  
-      {  
-        user: "詹姆没鹿角啦",  
-        handle: "@Prongs_Potter",  
-        avatar: "鹿",  
-        text: "西里斯·布莱克！大半夜不睡觉在公共网络发情，第二天要是被莱姆斯看见你完了！",  
-        reply: "莱姆斯这会儿早睡了。你再哔哔老子把你的飞天扫帚挂机车后面拖着走。"  
-      },  
-      {  
-        user: "纯洁的小鹿斑比",  
-        handle: "@Bambi_Pure",  
-        avatar: "斑",  
-        text: "天哪好露骨……平时看大少爷拽天拽地，没想到在梦里对卡莉大小姐这么狂野粗暴又深情……",  
-        reply: "粗暴？老子舍不得弄伤她半块皮，但占有必须彻底，连一根头发丝都必须染上老子的气味。"  
-      },  
-      {  
-        user: "卡莉的紫罗兰花田",  
-        handle: "@Violet_Field",  
-        avatar: "花",  
-        text: "救命这香水真的有后调紫罗兰吗？求博主交出香水配方！！",  
-        reply: "独家找法国调香师调的‘卡利斯塔专属呼吸’，世界上只有我能拥有，概不外泄。"  
-      },  
-      {  
-        user: "路过吃饱的狗",  
-        handle: "@FullDog",  
-        avatar: "汪",  
-        text: "笑死，隔着屏幕都感受到了狂犬在咬笼子渴望主人的焦躁感，摸摸狗头。",  
-        reply: "老子的头只有家妻能摸，其余人碰一下手指头别想要了。"  
-      }  
-    ]  
-  },  
-  {  
-    id: 7,  
-    time: "5天前",  
-    text: "【全网挂黑避雷】@Calista_MyQueen 跑来老子前排推文刷你给卡莉写的恶心打卡文？什么叫‘她温柔地为你整理围巾’？你脑子被巨怪踩了？卡利斯塔高傲冷艳，除了嫌弃老子冬天穿皮衣不拉拉链会冷着脸替我拉上，她连看你一眼都嫌脏！\n\n同梦杂碎给老子听好了：这辈子、下辈子，她的定契人只有西里斯·布莱克。别逼老子顺着IP地址查到你现实宿舍门口砸烂你的脑袋。滚出我的视野！",  
-    imageDesc: "【图片：聊天记录与对方主页截图，上面被西里斯用极粗的猩红笔刷画了巨大的红叉，正中央用狂草喷写着巨大的“滚！恶心同梦找死！”】",  
-    stats: { replies: 6, retweets: 62, likes: 388 },  
-    comments: [  
-      {  
-        user: "反同梦纠察队",  
-        handle: "@Anti_SameDream",  
-        avatar: "盾",  
-        text: "干得漂亮大脚板！就该狠狠挂这种没有边界感的同梦，明明主页大字写着强拒同梦还敢来ky找骂，活该被挂！",  
-        reply: "敢碰我的底线，老子不把她撕层皮就算今天做慈善了。"  
-      },  
-      {  
-        user: "今天也要喝黄油啤酒",  
-        handle: "@ButterBeer",  
-        avatar: "酒",  
-        text: "隔壁吓得当场销号跑路了哈哈哈哈！西里斯的战斗力永远不需要怀疑！",  
-        reply: "跑慢点腿都给她打折。谁也别想在我眼皮子底下意淫我老婆。"  
-      },  
-      {  
-        user: "和平鸽饲养员",  
-        handle: "@Peace_Dove",  
-        avatar: "鸽",  
-        text: "虽然对方ky不对，但博主这样公然网暴和人肉是不是有点过激了……虚拟角色大家都可以喜欢啊……",  
-        reply: "对你来说是虚拟，对老子来说她就是唯一的真实。在我这儿少装圣母，连带你一起拉黑。"  
-      },  
-      {  
-        user: "莱姆斯看书喝茶",  
-        handle: "@Moony_RL",  
-        avatar: "书",  
-        text: "西里斯，注意措辞，不要把现实维度的威胁写在公开平台，免得惹来不必要的麻烦。",  
-        reply: "知道啦莱姆斯，老子下次套麻袋在小巷子里动手，不发推就是了。"  
-      },  
-      {  
-        user: "紫晶毒药",  
-        handle: "@Violet_Poison",  
-        avatar: "药",  
-        text: "大脚板护食的样子帅炸了，‘这辈子下辈子都属于西里斯’太戳了！",  
-        reply: "这不是口号，这是事实。"  
-      }  
-    ]  
-  },  
-  {  
-    id: 8,  
-    time: "6天前",  
-    text: "约的第二张双人厚涂高光稿回执了。\n跟画师死磕了七遍细节：老子的手必须死死按扣在她最敏感纤细的后腰上，她的铂金色发丝必须凌乱地缠绕在老子的指缝之间。最绝的是她仰起脖颈时那抹若有若无的冷笑，简直要把老子的理智彻底烧成灰烬。当即设成锁屏了，谁偷看一眼老子剜了谁的眼睛。",  
-    imageDesc: "【图片：极致奢华的暗夜厚涂插画。西里斯黑发凌乱散漫，从身后将贵族少女狠狠嵌在怀里，嘴唇几乎贴上卡利斯塔修长优雅的白天鹅颈，少女紫罗兰眼眸带着水汽与不甘堕落的傲慢，张力爆棚】",  
-    stats: { replies: 5, retweets: 38, likes: 450 },  
-    comments: [  
-      {  
-        user: "神仙画手吹爆bot",  
-        handle: "@Art_Lover_Bot",  
-        avatar: "画",  
-        text: "妈呀……这个体型差和掐腰的力度！卡利斯塔被揉皱的真丝裙摆画得太涩了！大少爷你的审美真的封神了！",  
-        reply: "因为这就是老子每天脑子里都在对她做的事，每一笔都是按照我的记忆复刻的。"  
-      },  
-      {  
-        user: "詹姆没鹿角啦",  
-        handle: "@Prongs_Potter",  
-        avatar: "鹿",  
-        text: "……你手机锁屏天天换这种图，上次在霍格莫德差点被麦格教授撞见，你真不怕死啊。",  
-        reply: "老子光明正大放自己妻子的合照，麦格教授来了也得夸我们般配。"  
-      },  
-      {  
-        user: "柠檬树下你和我",  
-        handle: "@Lemon_Tree",  
-        avatar: "柠",  
-        text: "酸死我了，有钱有审美还能为爱约出这种绝美神仙粮，作为梦女我也想要这种恶犬老公啊啊啊！",  
-        reply: "不好意思，老子这辈子只给卡利斯塔当恶犬，别人看都别想看。"  
-      },  
-      {  
-        user: "路过被帅晕",  
-        handle: "@Faint_Girl",  
-        avatar: "晕",  
-        text: "卡莉那个眼神真的太对味了！又傲慢又被占有得浑身无力，大脚板你太懂你老婆了！",  
-        reply: "她骨子里那点不服输的劲儿，只有在被我彻底占有时才会变成求饶。"  
-      },  
-      {  
-        user: "午夜飞车手",  
-        handle: "@Racer_X",  
-        avatar: "车",  
-        text: "这腰部肌肉线条和小臂青筋，完全就是公狗发狠的架势啊！",  
-        reply: "对她，老子从来都不知道什么叫收敛。"  
-      }  
-    ]  
-  },  
-  {  
-    id: 9,  
-    time: "7天前",  
-    text: "今天下厨试做了家妻挑剔舌头最喜欢的那道法式橙香烤鳕鱼。\n火候稍微快了半秒，要是真端到她面前，她肯定又要微蹙那对好看的细眉，用那种冷淡又嘲讽的目光居高临下审判老子‘鲁莽粗糙’了。但那又怎么样？挑剔完了她还是得一口一口被我喂进嘴里。烤盘洗干净了，情侣马克杯也摆好了，今晚继续梦里见我宝宝。",  
-    imageDesc: "【图片：充满朋克与轻奢碰撞的现代厨房台面。昂贵精致的法式煎鱼旁，并排摆着两个定制骨瓷马克杯：黑色杯子印着霸气的大狗爪印，银紫色杯子印着矜贵高雅的白孔雀羽毛】",  
-    stats: { replies: 5, retweets: 12, likes: 231 },  
-    comments: [  
-      {  
-        user: "厨艺大师小当家",  
-        handle: "@Master_Chef",  
-        avatar: "锅",  
-        text: "哇！西里斯居然还会做这么复杂的法餐！平时看你整天吃烤肉喝烈酒，为了卡莉居然去学细致法餐！",  
-        reply: "谁叫我妻子胃口娇贵被马尔福庄园惯坏了？只要她爱吃，老子把整个法国菜谱背下来都行。"  
-      },  
-      {  
-        user: "詹姆没鹿角啦",  
-        handle: "@Prongs_Potter",  
-        avatar: "鹿",  
-        text: "等等，你做出来的鱼最后全进谁肚子里了？别告诉我你又硬塞给彼得了？",  
-        reply: "老子自己吃完了！每一口都在回味她嫌弃我的表情，美味得很。"  
-      },  
-      {  
-        user: "小狗观察日记",  
-        handle: "@Dog_Diary",  
-        avatar: "记",  
-        text: "情侣马克杯好戳我啊呜呜呜，恶犬爪子护着孔雀羽毛，细节拉满！",  
-        reply: "老子这爪子就是用来给她挡风遮雨顺带抓牢她的。"  
-      },  
-      {  
-        user: "只想摆烂的猫",  
-        handle: "@Lazy_Cat",  
-        avatar: "猫",  
-        text: "每天都在幻想被高贵傲娇大小姐嫌弃，大脚板你这抖M属性到底随了谁哈哈哈！",  
-        reply: "你懂个屁，被她用那种紫罗兰眼睛盯着看，就算是骂我都是顶级奖赏。"  
-      },  
-      {  
-        user: "夜行神龙",  
-        handle: "@Night_Dragon",  
-        avatar: "龙",  
-        text: "杯子在哪家店定制的？想要同款工艺！",  
-        reply: "自己用变形咒亲手捏的，世上仅此一对，别想抄袭。"  
-      }  
-    ]  
-  },  
-  {  
-    id: 10,  
-    time: "8天前",  
-    text: "改装后的重型机车车把正前方，挂上了卡莉的限定金属流沙挂件。\n有人问我骑快了会不会晃、怕不怕磕碎？老子护身咒叠了七层，整辆车翻了它都不会有一丝划痕。挂在这里，就是要让整条街上所有不长眼的纯血杂碎和麻瓜混混看清楚——这辆车后座是唯一的卡利斯塔·马尔福的专属领地。敢多盯着看两秒的，老子直接加速碾过去碎你一地牙。",  
-    imageDesc: "【图片：阳光下轰鸣金属质感极强的重型机车车头，正中央牢牢悬挂着一枚流光溢彩的卡利斯塔亚克力流沙挂件，紫罗兰色碎闪在日光下如银河流动，映着西里斯皮手套紧扣车把的特写】",  
-    stats: { replies: 5, retweets: 20, likes: 340 },  
-    comments: [  
-      {  
-        user: "机车狂徒杰克",  
-        handle: "@Jack_Motor",  
-        avatar: "车",  
-        text: "太狂了这车！这改装排气管加上这种贵族挂件，有种野兽叼着稀世宝石招摇过市的嚣张感！",  
-        reply: "老子的车配老子的稀世珍宝，天经地义。"  
-      },  
-      {  
-        user: "紫晶护卫队",  
-        handle: "@Violet_Guard",  
-        avatar: "卫",  
-        text: "流沙挂件在太阳底下好闪啊！大小姐的盛世美颜在机车上意外地有一种叛逆的惊艳感！",  
-        reply: "她天生就该被老子带出来吹风，而不是闷在马尔福庄园那座发霉的监牢里。"  
-      },  
-      {  
-        user: "詹姆没鹿角啦",  
-        handle: "@Prongs_Potter",  
-        avatar: "鹿",  
-        text: "上次带她兜风（指你后座放着她的等身抱枕）被巡逻傲罗追了半条街的事你忘了？",  
-        reply: "詹姆你闭嘴没人把你当哑巴。那次老子甩了他们三个弯道，爽得很。"  
-      },  
-      {  
-        user: "狂犬病疫苗专员",  
-        handle: "@Vaccine_Man",  
-        avatar: "针",  
-        text: "‘敢多盯两秒直接碾过去’……真是好大的口气，你以为整个伦敦是你家开的？",  
-        reply: "伦敦不是我家开的，但这辆车是我开的。不服来单挑，魔杖还是拳头随你选。"  
-      },  
-      {  
-        user: "梦里什么都有",  
-        handle: "@Dreamer_All",  
-        avatar: "枕",  
-        text: "真羡慕卡利斯塔（虽然是虚拟角色），能被这样热烈又霸道的一只大黑狗毫无保留地偏爱着……",  
-        reply: "纠正你：是只有卡利斯塔，才配拥有老子的一切偏爱。别搞反了因果。"  
-      }  
+  riddle: {  
+    title: 'Tom Riddle',  
+    messages: [  
+      { sender: 'other', text: '斯派罗教授要的古代如尼文论证，周日前整理完交到级长室。别让私事耽误进度。', time: '周五 18:30' },  
+      { sender: 'me', text: '今晚就能给你。马尔福从不拖欠账目，学术也是。', time: '周五 19:10' }  
     ]  
   }  
+};  
+function openChatDetail(key) {  
+  const data = chatData[key];  
+  if (!data) return;  
+  document.getElementById('chat-detail-title').innerText = data.title;  
+  const container = document.getElementById('chat-messages-inner');  
+  container.innerHTML = '';  
+  const bubbleList = document.createElement('div');  
+  bubbleList.className = 'bubble-list';  
+  data.messages.forEach(m => {  
+    const b = document.createElement('div');  
+    b.className = 'bubble ' + m.sender;  
+    b.innerHTML = `<div>${m.text}</div><div class="bubble-time">${m.time}</div>`;  
+    bubbleList.appendChild(b);  
+  });  
+  container.appendChild(bubbleList);  
+  if (data.draft) {  
+    const d = document.createElement('div');  
+    d.className = 'draft-box';  
+    d.innerHTML = `<div class="draft-title">未发出的草稿:</div><div class="draft-content">${data.draft}</div>`;  
+    container.appendChild(d);  
+  }  
+  showPage('chat-detail-view');  
+}  
+const photosAll = [  
+  {  
+    title: '温室背影',  
+    time: '10月12日',  
+    desc: '画面中是草药学第三温室。蜜金色波浪长发的女巫正挽起墨绿色丝绸袖口，低头修剪一株咬人甘蓝。一缕阳光透过满布水汽的玻璃斜射在她耳垂的天然珍珠上，光晕极其柔和。拍照角度是隔着两排高大的龙爪藤，明显是隐蔽拍摄。',  
+    quote: '独白：“笨拙得要命，连剪刀拿反了都不知道。但那天阳光下的金色，确实比马尔福庄园任何一件镀金餐具都耀眼。”'  
+  },  
+  {  
+    title: '波斯猫与家徽',  
+    time: '9月28日',  
+    desc: '马尔福黑色的羊绒大衣凌乱地堆在长椅上，一只通体雪白、眼眸浅绿的纯种波斯猫正大喇喇地踩在大衣正中央，尖锐的小爪子勾着一枚精致的铂金领带夹，神态骄纵至极。',  
+    quote: '独白：“这只叫蕾雅的蠢猫跟它的主人一模一样，恃宠而骄，永远不知道敬畏两个字怎么写。”'  
+  },  
+  {  
+    title: '手腕试色草稿',  
+    time: '9月14日',  
+    desc: '一张放在天鹅绒布上的羊皮纸图样。上面是用墨水精准勾勒的白孔雀羽毛手镯设计稿，内圈手工标注着纤细的尺寸数据（精确到毫米），旁边写着“克什米尔蓝宝石，戒圈需覆极寒恒温咒，她怕热”。',  
+    quote: '独白：“预订了三个月工期。本来打算在万圣节舞会前给那个挑剔鬼套上，现在看来用不上了。”'  
+  },  
+  {  
+    title: '魔药课笔记批注',  
+    time: '9月03日',  
+    desc: '一本摊开的《高级魔药制作》。某一页被画了一只神气活现的简笔波斯猫正在坩埚边吐舌头，旁边是用极漂亮的倾斜花体字写的批语：“马尔福少爷，你的火候又慢了半秒”。',  
+    quote: '独白：“狂妄自大。明明是她自己加水仙根切得太厚。真想把墨水倒在她昂贵的丝绸领口上。”'  
+  }  
 ];  
-  
-// 渲染帖子流  
-function renderPosts() {  
-  const container = document.getElementById("posts-stream");  
-  container.innerHTML = "";  
-  
-  postsData.forEach(post => {  
-    const card = document.createElement("div");  
-    card.className = "tweet-card";  
-    card.onclick = () => openDetail(post.id);  
-  
-    card.innerHTML = `  
-      <div class="tweet-avatar">🐾恶犬</div>  
-      <div class="tweet-main">  
-        <div class="tweet-header">  
-          <span class="tweet-author">🐾卡利斯塔的恶犬</span>  
-          <span class="tweet-handle-time">@Padfoot_Calista · ${post.time}</span>  
-        </div>  
-        <div class="tweet-text">${post.text.replace(/\n/g, '<br>')}</div>  
-        <div class="img-placeholder">  
-          <i>📷</i>  
-          ${post.imageDesc}  
-        </div>  
-        <div class="tweet-actions">  
-          <span>💬 ${post.stats.replies}</span>  
-          <span>🔁 ${post.stats.retweets}</span>  
-          <span>❤️ ${post.stats.likes}</span>  
-          <span>↗️ 分享</span>  
-        </div>  
-      </div>  
-    `;  
+const photosDel = [  
+  {  
+    title: '碎裂的珍珠',  
+    time: '昨天 23:55 [已移至废纸篓]',  
+    desc: '斯莱特林地窖阴暗石板地面上的特写。一枚原本属于舞会礼服上的天然海水珍珠滚落在石缝间，表面沾染了一点泥灰，反衬着冷冽的月光。',  
+    quote: '删除备注：“在黑暗里弯腰捡起来的瞬间，我就该知道自己有多可笑。既然你随手扔掉，我也没必要留着。”（点击恢复按钮无效，但保留在缓存中）'  
+  },  
+  {  
+    title: '舞会合影裁切片',  
+    time: '昨天 23:58 [已移至废纸篓]',  
+    desc: '原本是一张去年圣诞舞会的双人合影，画面被粗暴地用魔咒切割裁开，只剩下一截被修长手指紧紧握住的细白手腕，以及手腕上那条泛着银光的山楂木魔杖握柄。',  
+    quote: '删除备注：“她说分手的眼神很认真。好极了，那就彻底切干净。”'  
+  }  
+];  
+function switchAlbumTab(tab) {  
+  const allBtn = document.getElementById('album-tab-all');  
+  const delBtn = document.getElementById('album-tab-del');  
+  if (tab === 'all') {  
+    allBtn.classList.add('active');  
+    delBtn.classList.remove('active');  
+    renderAlbum(photosAll, false);  
+  } else {  
+    delBtn.classList.add('active');  
+    allBtn.classList.remove('active');  
+    renderAlbum(photosDel, true);  
+  }  
+}  
+function renderAlbum(list, isDel) {  
+  const container = document.getElementById('album-grid-content');  
+  container.innerHTML = '';  
+  list.forEach((item, idx) => {  
+    const card = document.createElement('div');  
+    card.className = 'photo-card';  
+    card.onclick = () => openPhotoDetail(item);  
+    card.innerHTML = `<div class="photo-thumb">[画面描述]<br>${item.title}</div><div class="photo-meta">${item.time}</div>`;  
     container.appendChild(card);  
   });  
 }  
-  
-// 打开详情视图  
-function openDetail(postId) {  
-  const post = postsData.find(p => p.id === postId);  
-  if (!post) return;  
-  
-  const detailView = document.getElementById("detail-view");  
-  const content = document.getElementById("detail-dynamic-content");  
-  
-  let commentsHtml = post.comments.map(c => `  
-    <div class="comment-item">  
-      <div class="comment-avatar ${c.avatar === '🐾' ? 'char-avatar' : ''}">${c.avatar}</div>  
-      <div class="comment-body">  
-        <div class="comment-user">  
-          ${c.user} <span style="color:#71767b; font-weight:normal; font-size:11px;">${c.handle}</span>  
-        </div>  
-        <div class="comment-text">${c.text}</div>  
-        ${c.reply ? `  
-          <div class="comment-reply-box">  
-            <div class="comment-reply-user">🐾卡利斯塔的恶犬 (作者) 回复：</div>  
-            <div class="comment-reply-text">${c.reply}</div>  
-          </div>  
-        ` : ''}  
-      </div>  
-    </div>  
-  `).join("");  
-  
-  content.innerHTML = `  
-    <div class="detail-author-row">  
-      <div class="tweet-avatar" style="width:44px; height:44px; font-size:9px;">🐾恶犬</div>  
-      <div>  
-        <div style="font-weight:800; font-size:15px; color:#e7e9ea;">🐾卡利斯塔的恶犬 <span class="badge-tag">强拒同梦</span></div>  
-        <div style="font-size:12px; color:#71767b;">@Padfoot_Calista</div>  
-      </div>  
-    </div>  
-  
-    <div class="detail-text">${post.text.replace(/\n/g, '<br>')}</div>  
-      
-    <div class="img-placeholder" style="min-height:110px; margin-bottom:14px;">  
-      <i style="font-size:20px;">📷</i>  
-      ${post.imageDesc}  
-    </div>  
-  
-    <div class="detail-date">${post.time} · 霍格莫德密道终端 · <b>${post.stats.likes}</b> 喜欢 · <b>${post.stats.retweets}</b> 转推</div>  
-  
-    <div class="comments-section-title">评论 (${post.comments.length})</div>  
-    <div class="comments-list">  
-      ${commentsHtml}  
-    </div>  
-  `;  
-  
-  detailView.style.display = "flex";  
+function openPhotoDetail(item) {  
+  document.getElementById('modal-img-desc').innerHTML = `<strong>【画面内容】</strong><br>${item.desc}`;  
+  document.getElementById('modal-img-quote').innerText = item.quote;  
+  document.getElementById('photo-detail-modal').classList.add('active');  
 }  
-  
-// 关闭详情视图  
-function closeDetail() {  
-  document.getElementById("detail-view").style.display = "none";  
+function closePhotoDetail() { document.getElementById('photo-detail-modal').classList.remove('active'); }  
+const notesData = [  
+  {  
+    title: 'S.R. 观察琐记（严禁外传）',  
+    date: '10月20日 01:14',  
+    body: '1. 极其讨厌南瓜汁的黏腻甜味，但如果加两滴薄荷汁就能勉强喝完。\n2. 经期通常在每月下旬（具体为22-26日），脾气比平时暴躁三倍，极度畏寒，喜欢把手伸进别人的大衣口袋取暖。这次刚好撞上舞会，她根本就是在借题发挥。\n3. 吵架时瞳孔会因为充血变成极深的暗紫色，说出越恶毒的话，指甲抠手心的力度就越深。\n4. 吃软不吃硬。如果当时我低头吻她，她大概在三秒内就会消气。但我没有。马尔福该死的自尊心。'  
+  },  
+  {  
+    title: '关于迪沃恩金皮苹果引种契约',  
+    date: '10月17日 16:30',  
+    body: '法国修道院那帮贪婪的修士要求加价15%。他们清楚全欧洲只有诺德家和我想要这棵树。老诺德是拿去摆谱，我是因为某人随口抱怨过霍格沃茨的水果没有阳光的香气。\n必须在十一月中旬前完成温室移栽阵法布设。这笔钱绝不能走马尔福家族公账，塔利亚母亲会盘问到底。'  
+  },  
+  {  
+    title: '决斗俱乐部实战策略与人员评估',  
+    date: '10月05日 20:00',  
+    body: '塞普蒂默斯·韦斯莱的缴械咒直来直去，容易预判。\n里德尔的无声咒出杖轨迹依然隐藏得很好。需要多注意他的变向魔力震荡。\n塞莱娜的防护咒施法姿态过于讲究华丽，在第二段弧线时有0.3秒的施法停顿空隙——提醒过她三次，完全不听。如果她在正式比赛遇上强攻手，必须有人替她把空档补上。'  
+  },  
+  {  
+    title: '草稿：致罗齐尔先生的致意信（未寄出）',  
+    date: '9月22日 14:15',  
+    body: '尊敬的罗齐尔先生：\n关于您在信中提及的两家联合在诺曼底购置庄园的提议，我认为时机尚未成熟。至于您提到塞莱娜近期在学校的学业与生活，请您放心，斯莱特林会给予她应有的体面与庇护。\n（后半段被重重划掉：事实上她刚因为一条打翻的药水和我冷战了整整四天，您宠出来的女儿简直不可理喻。）'  
+  }  
+];  
+function renderNotes() {  
+  const container = document.getElementById('notes-list-content');  
+  container.innerHTML = '';  
+  notesData.forEach((note, idx) => {  
+    const item = document.createElement('div');  
+    item.className = 'note-item';  
+    item.onclick = () => openNoteDetail(note);  
+    item.innerHTML = `<div class="note-item-title">${note.title}</div><div class="note-item-snippet">${note.body.replace(/\n/g, ' ')}</div>`;  
+    container.appendChild(item);  
+  });  
 }  
-  
-// 初始化加载  
-renderPosts();  
+function openNoteDetail(note) {  
+  document.getElementById('note-modal-title').innerText = note.title;  
+  document.getElementById('note-modal-date').innerText = note.date;  
+  document.getElementById('note-modal-body').innerText = note.body;  
+  document.getElementById('note-detail-modal').classList.add('active');  
+}  
+function closeNoteDetail() { document.getElementById('note-detail-modal').classList.remove('active'); }  
+let playInterval = null;  
+function togglePlay(id) {  
+  const bar = document.getElementById('audio-bar-' + id);  
+  if (playInterval) {  
+    clearInterval(playInterval);  
+    playInterval = null;  
+    bar.style.width = '0%';  
+    return;  
+  }  
+  let progress = 0;  
+  playInterval = setInterval(() => {  
+    progress += 5;  
+    if (progress > 100) {  
+      clearInterval(playInterval);  
+      playInterval = null;  
+      bar.style.width = '0%';  
+    } else {  
+      bar.style.width = progress + '%';  
+    }  
+  }, 100);  
+}  
+function playAudio(elem, id) { togglePlay(id); }  
+window.onload = function() {  
+  renderAlbum(photosAll, false);  
+  renderNotes();  
+};  
 </script>  
-  
 </body>  
 </html>  
+```  
