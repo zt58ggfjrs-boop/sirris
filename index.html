@@ -4,727 +4,312 @@
 <head>  
 <meta charset="UTF-8">  
 <meta name="viewport" content="width=device-width, initial-scale=1.0">  
-<title>Abraxas's Phone</title>  
+<title>扎比尼家谱系调查问卷</title>  
 <style>  
-*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}  
-body{background:#0a0c10;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:10px;}  
-#phone-case{width:100%;max-width:450px;height:620px;background:#050709;border-radius:40px;box-shadow:0 0 0 2px #1e2630,0 20px 50px rgba(0,0,0,0.8),inset 0 0 10px rgba(0,0,0,0.9);position:relative;overflow:hidden;border:8px solid #0d1217;display:flex;flex-direction:column;}  
-#status-bar{height:24px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;font-size:11px;color:#c8d1dc;z-index:999;font-weight:600;letter-spacing:0.5px;}  
-.bar-icons{display:flex;gap:5px;align-items:center;}  
-.svg-icon{width:12px;height:12px;fill:#c8d1dc;}  
-#screen{flex:1;position:relative;overflow:hidden;background:#0d1117;}  
-.page{position:absolute;top:0;left:0;width:100%;height:100%;display:none;flex-direction:column;opacity:0;transition:opacity 0.25s ease,transform 0.25s ease;}  
-.page.active{display:flex;opacity:1;transform:scale(1);}  
-#lock-screen{background:radial-gradient(circle at 50% 30%,#16202c 0%,#080b0f 100%);color:#e6edf3;padding:30px 20px 20px;justify-content:space-between;align-items:center;}  
-.lock-time{font-size:56px;font-weight:200;letter-spacing:-1px;text-align:center;line-height:1;margin-top:10px;}  
-.lock-date{font-size:13px;color:#8b949e;text-align:center;margin-top:6px;letter-spacing:0.5px;}  
-.notif-box{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:20px;}  
-.notif-card{background:rgba(22,27,34,0.75);backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:10px 14px;cursor:pointer;}  
-.notif-header{display:flex;justify-content:space-between;font-size:10px;color:#8b949e;margin-bottom:4px;}  
-.notif-title{font-size:12px;font-weight:600;color:#f0f6fc;}  
-.notif-body{font-size:11px;color:#c9d1d9;margin-top:2px;line-height:1.3;}  
-.passcode-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:210px;margin:10px auto;}  
-.key-btn{width:55px;height:55px;border-radius:50%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#f0f6fc;font-size:18px;display:flex;justify-content:center;align-items:center;cursor:pointer;}  
-.key-btn:active{background:rgba(255,255,255,0.2);}  
-.dots{display:flex;gap:10px;justify-content:center;margin-bottom:12px;}  
-.dot{width:8px;height:8px;border-radius:50%;border:1px solid #8b949e;}  
-.dot.filled{background:#f0f6fc;border-color:#f0f6fc;}  
-.lock-actions{display:flex;justify-content:space-between;width:100%;font-size:11px;color:#58a6ff;padding:0 10px;}  
-#home-screen{background:#090d12;padding:12px 16px;overflow-y:auto;justify-content:flex-start;gap:14px;}  
-.widget-card{background:linear-gradient(135deg,#131922,#0d1117);border:1px solid rgba(88,166,255,0.15);border-radius:18px;padding:12px 14px;position:relative;}  
-.widget-title{font-size:10px;font-weight:700;color:#58a6ff;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}  
-.widget-item{font-size:11px;color:#c9d1d9;line-height:1.4;display:flex;align-items:center;gap:6px;}  
-.widget-sub{font-size:10px;color:#6e7681;margin-top:2px;}  
-.app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px;margin-top:4px;}  
-.app-icon-wrap{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;position:relative;}  
-.app-icon{width:52px;height:52px;border-radius:13px;display:flex;justify-content:center;align-items:center;background:#161b22;border:1px solid rgba(255,255,255,0.08);position:relative;box-shadow:0 4px 10px rgba(0,0,0,0.3);}  
-.app-icon svg{width:24px;height:24px;}  
-.badge{position:absolute;top:-3px;right:-3px;background:#f85149;color:#fff;font-size:9px;font-weight:700;border-radius:8px;padding:1px 5px;min-width:14px;text-align:center;}  
-.app-name{font-size:10px;color:#8b949e;text-align:center;}  
-.dock-bar{margin-top:auto;background:rgba(22,27,34,0.6);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.08);border-radius:24px;display:flex;justify-content:space-around;padding:10px 8px;margin-bottom:8px;}  
-.home-bar{width:120px;height:4px;background:#484f58;border-radius:2px;margin:4px auto 2px;cursor:pointer;}  
-.app-view{background:#0d1117;color:#c9d1d9;display:flex;flex-direction:column;}  
-.app-header{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #21262d;background:#161b22;}  
-.back-btn{display:flex;align-items:center;gap:4px;font-size:12px;color:#58a6ff;cursor:pointer;background:none;border:none;}  
-.app-header-title{font-size:13px;font-weight:600;color:#f0f6fc;}  
-.app-content{flex:1;overflow-y:auto;padding:12px;}  
-.chat-row{display:flex;gap:10px;padding:10px 6px;border-bottom:1px solid rgba(255,255,255,0.04);cursor:pointer;align-items:center;}  
-.chat-avatar{width:42px;height:42px;border-radius:10px;background:#21262d;display:flex;justify-content:center;align-items:center;font-size:12px;color:#8b949e;font-weight:bold;flex-shrink:0;}  
-.chat-info{flex:1;min-width:0;}  
-.chat-name-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;}  
-.chat-name{font-size:12px;font-weight:600;color:#f0f6fc;}  
-.chat-time{font-size:9px;color:#6e7681;}  
-.chat-snippet{font-size:11px;color:#8b949e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}  
-.draft-tag{color:#f85149;margin-right:2px;}  
-.bubble-list{display:flex;flex-direction:column;gap:10px;padding:8px 0;}  
-.bubble{max-width:78%;padding:8px 12px;border-radius:14px;font-size:11px;line-height:1.4;position:relative;}  
-.bubble.me{align-self:flex-end;background:#238636;color:#fff;border-bottom-right-radius:3px;}  
-.bubble.other{align-self:flex-start;background:#21262d;color:#c9d1d9;border-bottom-left-radius:3px;}  
-.bubble-time{font-size:8px;color:rgba(255,255,255,0.5);margin-top:3px;text-align:right;}  
-.draft-box{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:8px;margin-top:12px;}  
-.draft-title{font-size:10px;color:#f85149;font-weight:600;margin-bottom:4px;}  
-.draft-content{font-size:11px;color:#e6edf3;font-style:italic;}  
-.tab-row{display:flex;border-bottom:1px solid #21262d;background:#161b22;}  
-.tab-btn{flex:1;text-align:center;padding:8px 0;font-size:11px;color:#8b949e;cursor:pointer;border-bottom:2px solid transparent;}  
-.tab-btn.active{color:#58a6ff;border-color:#58a6ff;}  
-.album-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}  
-.photo-card{background:#161b22;border:1px solid #30363d;border-radius:10px;overflow:hidden;cursor:pointer;}  
-.photo-thumb{height:80px;background:#21262d;display:flex;align-items:center;justify-content:center;padding:8px;font-size:10px;color:#8b949e;text-align:center;line-height:1.3;}  
-.photo-meta{padding:6px 8px;font-size:9px;color:#6e7681;}  
-.detail-modal{position:absolute;top:0;left:0;width:100%;height:100%;background:#0d1117;display:none;flex-direction:column;z-index:20;}  
-.detail-modal.active{display:flex;}  
-.detail-img-desc{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:14px;font-size:11px;line-height:1.5;color:#e6edf3;margin-bottom:14px;}  
-.detail-quote{border-left:2px solid #58a6ff;padding-left:10px;font-size:11px;color:#8b949e;font-style:italic;line-height:1.4;}  
-.note-item{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;}  
-.note-item-title{font-size:12px;font-weight:600;color:#f0f6fc;margin-bottom:4px;}  
-.note-item-snippet{font-size:10px;color:#8b949e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}  
-.audio-card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:12px;margin-bottom:10px;}  
-.audio-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}  
-.audio-title{font-size:11px;font-weight:600;color:#f0f6fc;}  
-.audio-time{font-size:9px;color:#6e7681;}  
-.audio-progress{height:4px;background:#30363d;border-radius:2px;overflow:hidden;position:relative;cursor:pointer;margin-bottom:8px;}  
-.audio-bar{height:100%;width:0%;background:#58a6ff;transition:width 0.1s linear;}  
-.audio-btn{background:#238636;border:none;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;fill:#fff;}  
-.audio-trans{font-size:10px;color:#8b949e;line-height:1.4;background:rgba(0,0,0,0.2);padding:6px 8px;border-radius:6px;}  
-.bank-stat{display:flex;justify-content:space-between;padding:10px;background:#161b22;border-radius:10px;margin-bottom:10px;font-size:11px;}  
-.bank-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #21262d;font-size:10px;}  
-.feed-post{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px;margin-bottom:10px;}  
-.feed-header{display:flex;gap:8px;align-items:center;margin-bottom:6px;}  
-.feed-avatar{width:28px;height:28px;border-radius:50%;background:#30363d;}  
-.feed-name{font-size:11px;font-weight:600;color:#f0f6fc;}  
-.feed-desc{font-size:10px;color:#c9d1d9;line-height:1.4;margin-bottom:6px;}  
-.feed-time{font-size:9px;color:#6e7681;}  
-.toast{position:absolute;top:30px;left:50%;transform:translateX(-50%);background:#f85149;color:#fff;font-size:10px;padding:4px 12px;border-radius:12px;opacity:0;transition:opacity 0.2s ease;z-index:9999;pointer-events:none;}  
-.toast.show{opacity:1;}  
+*{box-sizing:border-box;margin:0;padding:0;}  
+body{display:flex;justify-content:center;align-items:center;min-height:100vh;background-color:#dbeafe;padding:10px;font-family:"SimSun","Songti SC",serif;}  
+.container{width:100%;max-width:450px;height:540px;background:#f0f7ff;border:1.5px solid #000;box-shadow:4px 4px 0px rgba(0,0,0,0.85);position:relative;display:flex;flex-direction:column;overflow:hidden;}  
+.header-bar{background:#f0f7ff;border-bottom:1.5px solid #000;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;background-image:linear-gradient(90deg,#d1fae5 0%,#ede9fe 100%);}  
+.header-title{font-size:13px;font-weight:900;letter-spacing:1.5px;color:#000;}  
+.progress-box{font-size:11px;font-weight:bold;color:#000;border:1px solid #000;padding:1px 6px;background:#fff;}  
+.scroll-content{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:12px;}  
+.scroll-content::-webkit-scrollbar{width:4px;}  
+.scroll-content::-webkit-scrollbar-thumb{background:#a7f3d0;border:1px solid #000;}  
+.profile-card{background:#fff;border:1px solid #000;padding:10px;box-shadow:2px 2px 0px #000;position:relative;}  
+.profile-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#a7f3d0,#ddd6fe);}  
+.card-tag{display:inline-block;font-size:10px;background:#000;color:#fff;padding:1px 5px;margin-bottom:6px;}  
+.profile-row{font-size:11px;line-height:1.6;color:#111;margin-bottom:2px;}  
+.profile-desc{font-size:11px;line-height:1.5;color:#333;margin-top:4px;border-top:1px dashed #ddd6fe;padding-top:4px;}  
+.q-card{background:#fff;border:1px solid #000;padding:10px;box-shadow:2px 2px 0px #000;}  
+.q-title{font-size:11px;font-weight:bold;color:#000;margin-bottom:8px;border-left:3px solid #6ee7b7;padding-left:6px;}  
+.option-list{display:flex;flex-direction:column;gap:6px;}  
+.option-item{display:flex;align-items:center;gap:6px;font-size:11px;color:#222;cursor:pointer;padding:3px 4px;border:1px solid transparent;transition:all 0.15s;}  
+.option-item:hover{background:#f5f3ff;border-color:#ddd6fe;}  
+.option-item input[type="checkbox"]{appearance:none;width:12px;height:12px;border:1px solid #000;background:#fff;cursor:pointer;position:relative;}  
+.option-item input[type="checkbox"]:checked{background:#000;}  
+.option-item input[type="checkbox"]:checked::after{content:"✓";color:#fff;font-size:9px;position:absolute;top:-2px;left:1px;}  
+.submit-btn{background:#000;color:#fff;border:none;padding:8px;font-size:11px;font-family:inherit;cursor:pointer;letter-spacing:1px;margin-top:6px;box-shadow:2px 2px 0px #6ee7b7;}  
+.popup-mask{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(240,247,255,0.4);backdrop-filter:blur(3px);display:none;z-index:90;}  
+.popup-box{position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:2px solid #000;box-shadow:0 -4px 10px rgba(0,0,0,0.1);padding:10px 12px;z-index:100;display:none;flex-direction:column;gap:6px;max-height:210px;}  
+.popup-nav{display:flex;gap:4px;border-bottom:1px solid #000;padding-bottom:4px;}  
+.tab-btn{font-size:10px;padding:2px 8px;border:1px solid #000;background:#f5f3ff;cursor:pointer;font-family:inherit;}  
+.tab-btn.active{background:#000;color:#fff;}  
+.popup-content{font-size:11px;line-height:1.5;color:#111;min-height:55px;max-height:100px;overflow-y:auto;padding-right:2px;}  
+.popup-tip{font-size:9px;color:#888;text-align:right;}  
+.final-modal{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:85%;background:#fff;border:2px solid #000;padding:16px;box-shadow:4px 4px 0px #000;z-index:200;display:none;text-align:center;}  
+.final-title{font-size:13px;font-weight:bold;margin-bottom:8px;border-bottom:1px solid #000;padding-bottom:4px;}  
+.final-text{font-size:11px;line-height:1.6;text-align:left;margin-bottom:12px;color:#222;}  
+.close-modal{background:#000;color:#fff;border:none;padding:4px 12px;font-size:11px;font-family:inherit;cursor:pointer;}  
 </style>  
 </head>  
 <body>  
-<div id="phone-case">  
-<div id="status-bar">  
-<span>03:14</span>  
-<div class="bar-icons">  
-<svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.32 19.63 10.61 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>  
-<svg class="svg-icon" viewBox="0 0 24 24"><path d="M2 17h20v2H2zm1.15-4.05L4 11.97V7c0-1.1.9-2 2-2h12c1.1 0 2 .9 2 2v4.97l.85.98c.47.54.16 1.05-.55 1.05H3.7c-.71 0-1.02-.51-.55-1.05z"/></svg>  
-<span style="font-size:9px">68%</span>  
+<div class="container" id="mainContainer">  
+<div class="header-bar">  
+<div class="header-title">扎比尼庄园·家庭档案观察记录</div>  
+<div class="progress-box" id="progressIndicator">进度: 0 / 10</div>  
 </div>  
-</div>  
-<div id="screen">  
-<div id="toast" class="toast">密码错误</div>  
-<div id="lock-screen" class="page active">  
-<div>  
-<div class="lock-time">03:14</div>  
-<div class="lock-date">10月24日 星期日 | 霜降</div>  
-<div class="notif-box">  
-<div class="notif-card" onclick="quickUnlock()">  
-<div class="notif-header"><span>Gringotts Alert</span><span>4小时前</span></div>  
-<div class="notif-title">古灵阁金库变动通知</div>  
-<div class="notif-body">尾号0197账户向法国迪沃恩修道院转出定金200加隆。备注：金皮苹果树幼株保密协议违约保证金。</div>  
-</div>  
-<div class="notif-card" onclick="quickUnlock()">  
-<div class="notif-header"><span>WhatsApp</span><span>昨天 23:42</span></div>  
-<div class="notif-title">Alphard Black</div>  
-<div class="notif-body">听说你们在回廊吵翻了？她连你送的胸针都扔了？兄弟，要不要来三把扫帚喝两杯烈火威士忌？</div>  
-</div>  
-</div>  
-</div>  
-<div style="display:flex;flex-direction:column;align-items:center;">  
-<div style="font-size:10px;color:#8b949e;margin-bottom:8px;">输入4位密码 (提示: 骄傲的纪念日)</div>  
-<div class="dots" id="pass-dots">  
-<div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>  
-</div>  
-<div class="passcode-pad">  
-<div class="key-btn" onclick="pressKey('1')">1</div>  
-<div class="key-btn" onclick="pressKey('2')">2</div>  
-<div class="key-btn" onclick="pressKey('3')">3</div>  
-<div class="key-btn" onclick="pressKey('4')">4</div>  
-<div class="key-btn" onclick="pressKey('5')">5</div>  
-<div class="key-btn" onclick="pressKey('6')">6</div>  
-<div class="key-btn" onclick="pressKey('7')">7</div>  
-<div class="key-btn" onclick="pressKey('8')">8</div>  
-<div class="key-btn" onclick="pressKey('9')">9</div>  
-<div class="key-btn" style="font-size:10px" onclick="clearKey()">清除</div>  
-<div class="key-btn" onclick="pressKey('0')">0</div>  
-<div class="key-btn" style="font-size:10px;color:#f85149" onclick="delKey()">删除</div>  
-</div>  
-</div>  
-<div class="lock-actions">  
-<span onclick="alert('密码提示：她的生日（1216）')">获取提示</span>  
-<span onclick="quickUnlock()">跳过锁屏直接偷看 &gt;</span>  
-</div>  
-</div>  
-<div id="home-screen" class="page">  
-<div class="widget-card">  
-<div class="widget-title">SCHEDULE // 10.24</div>  
-<div class="widget-item"><span style="color:#58a6ff;">●</span> 15:00 魁地奇战术复盘（推迟，无状态）</div>  
-<div class="widget-item"><span style="color:#8b949e;">●</span> 斯拉格霍恩私信询问草药改良论文进度</div>  
-<div class="widget-sub">私密备忘：避开魔药学公共走廊第三拐角，她通常在那个时间去温室。</div>  
-</div>  
-<div class="app-grid">  
-<div class="app-icon-wrap" onclick="openApp('chat-app')">  
-<div class="app-icon" style="background:#1f2937;">  
-<svg viewBox="0 0 24 24" fill="#38ef7d"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>  
-<div class="badge">1</div>  
-</div>  
-<span class="app-name">信息</span>  
-</div>  
-<div class="app-icon-wrap" onclick="openApp('album-app')">  
-<div class="app-icon" style="background:#111827;">  
-<svg viewBox="0 0 24 24" fill="#60a5fa"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>  
-</div>  
-<span class="app-name">相册</span>  
-</div>  
-<div class="app-icon-wrap" onclick="openApp('notes-app')">  
-<div class="app-icon" style="background:#1f242c;">  
-<svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>  
-</div>  
-<span class="app-name">备忘录</span>  
-</div>  
-<div class="app-icon-wrap" onclick="openApp('voice-app')">  
-<div class="app-icon" style="background:#261820;">  
-<svg viewBox="0 0 24 24" fill="#f43f5e"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>  
-</div>  
-<span class="app-name">录音机</span>  
-</div>  
-<div class="app-icon-wrap" onclick="openApp('gringotts-app')">  
-<div class="app-icon" style="background:#1a231e;">  
-<svg viewBox="0 0 24 24" fill="#eab308"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>  
-</div>  
-<span class="app-name">古灵阁账目</span>  
-</div>  
-<div class="app-icon-wrap" onclick="openApp('quidditch-app')">  
-<div class="app-icon" style="background:#16242a;">  
-<svg viewBox="0 0 24 24" fill="#38bdf8"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>  
-</div>  
-<span class="app-name">球队管理</span>  
-</div>  
-</div>  
-<div class="dock-bar">  
-<div class="app-icon" style="width:44px;height:44px;background:#161b22;" onclick="openApp('chat-app')">  
-<svg viewBox="0 0 24 24" fill="#38ef7d" style="width:20px;height:20px;"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>  
-</div>  
-<div class="app-icon" style="width:44px;height:44px;background:#161b22;" onclick="openApp('notes-app')">  
-<svg viewBox="0 0 24 24" fill="#fbbf24" style="width:20px;height:20px;"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>  
-</div>  
-<div class="app-icon" style="width:44px;height:44px;background:#161b22;" onclick="openApp('album-app')">  
-<svg viewBox="0 0 24 24" fill="#60a5fa" style="width:20px;height:20px;"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>  
-</div>  
-<div class="app-icon" style="width:44px;height:44px;background:#161b22;" onclick="lockPhone()">  
-<svg viewBox="0 0 24 24" fill="#f85149" style="width:20px;height:20px;"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>  
-</div>  
-</div>  
-<div class="home-bar" onclick="lockPhone()"></div>  
-</div>  
-<div id="chat-app" class="page app-view">  
-<div class="app-header">  
-<button class="back-btn" onclick="showPage('home-screen')">&lt; 桌面</button>  
-<span class="app-header-title">信息</span>  
-<span style="font-size:11px;color:#58a6ff;">编辑</span>  
-</div>  
-<div class="tab-row">  
-<div class="tab-btn active" id="chat-tab-msg" onclick="switchChatTab('msg')">消息列表</div>  
-<div class="tab-btn" id="chat-tab-moment" onclick="switchChatTab('moment')">私密动态</div>  
-</div>  
-<div class="app-content" id="chat-list-container">  
-<div class="chat-row" onclick="openChatDetail('selena')">  
-<div class="chat-avatar" style="border:1px solid #58a6ff;color:#58a6ff;">SR</div>  
-<div class="chat-info">  
-<div class="chat-name-row">  
-<span class="chat-name">Selena <span style="font-size:9px;color:#8b949e;font-weight:normal;">[置顶]</span></span>  
-<span class="chat-time">昨天 22:15</span>  
-</div>  
-<div class="chat-snippet"><span class="draft-tag">[草稿]</span>如果你敢把那条钻石手链送给别人，罗齐尔，我保证...</div>  
-</div>  
-</div>  
-<div class="chat-row" onclick="openChatDetail('alphard')">  
-<div class="chat-avatar">AB</div>  
-<div class="chat-info">  
-<div class="chat-name-row">  
-<span class="chat-name">Alphard Black</span>  
-<span class="chat-time">昨天 23:42</span>  
-</div>  
-<div class="chat-snippet">听说你们在回廊吵翻了？她连你送的胸针都扔了？兄弟，要不要来三把扫帚...</div>  
-</div>  
-</div>  
-<div class="chat-row" onclick="openChatDetail('mother')">  
-<div class="chat-avatar">TM</div>  
-<div class="chat-info">  
-<div class="chat-name-row">  
-<span class="chat-name">母亲 (Thalia Malfoy)</span>  
-<span class="chat-time">前天 09:12</span>  
-</div>  
-<div class="chat-snippet">罗齐尔夫人昨天在茶会上提到了下个月的订婚宴首饰定制，阿布拉克萨斯，收敛你的傲慢。</div>  
-</div>  
-</div>  
-<div class="chat-row" onclick="openChatDetail('riddle')">  
-<div class="chat-avatar">TR</div>  
-<div class="chat-info">  
-<div class="chat-name-row">  
-<span class="chat-name">Tom Riddle</span>  
-<span class="chat-time">周五 18:30</span>  
-</div>  
-<div class="chat-snippet">斯派罗教授要的古代如尼文论证，周日前整理完交到级长室。别让私事耽误进度。</div>  
-</div>  
-</div>  
-</div>  
-<div class="app-content" id="chat-moment-container" style="display:none;">  
-<div class="feed-post">  
-<div class="feed-header">  
-<div class="feed-avatar" style="background:#238636;"></div>  
-<div>  
-<div class="feed-name">Abraxas Malfoy</div>  
-<div class="feed-time">今天 01:20 · 仅自己可见</div>  
-</div>  
-</div>  
-<div class="feed-desc">没有任何人值得马尔福在同一条走廊来回走上四遍。</div>  
-</div>  
-<div class="feed-post">  
-<div class="feed-header">  
-<div class="feed-avatar" style="background:#238636;"></div>  
-<div>  
-<div class="feed-name">Abraxas Malfoy</div>  
-<div class="feed-time">3周前 · 仅自己可见</div>  
-</div>  
-<div class="feed-desc">波斯猫确实是一种极度愚蠢且娇气的生物，和某些人一模一样。（配图：一只雪白波斯猫正趴在他黑色的羊绒外袍上睡觉，猫爪按着一枚刻着马尔福家徽的领带夹）</div>  
-</div>  
-</div>  
-<div class="home-bar" onclick="showPage('home-screen')"></div>  
-</div>  
-<div id="chat-detail-view" class="page app-view">  
-<div class="app-header">  
-<button class="back-btn" onclick="showPage('chat-app')">&lt; 返回</button>  
-<span class="app-header-title" id="chat-detail-title">对话</span>  
-<span style="font-size:10px;color:#8b949e;">•••</span>  
-</div>  
-<div class="app-content" id="chat-messages-inner"></div>  
-<div class="home-bar" onclick="showPage('home-screen')"></div>  
-</div>  
-<div id="album-app" class="page app-view">  
-<div class="app-header">  
-<button class="back-btn" onclick="showPage('home-screen')">&lt; 桌面</button>  
-<span class="app-header-title">相簿</span>  
-<span style="font-size:11px;color:#58a6ff;">选择</span>  
-</div>  
-<div class="tab-row">  
-<div class="tab-btn active" id="album-tab-all" onclick="switchAlbumTab('all')">所有照片 (14)</div>  
-<div class="tab-btn" id="album-tab-del" onclick="switchAlbumTab('del')">最近删除 (2)</div>  
-</div>  
-<div class="app-content">  
-<div class="album-grid" id="album-grid-content"></div>  
-</div>  
-<div class="home-bar" onclick="showPage('home-screen')"></div>  
-</div>  
-<div id="photo-detail-modal" class="detail-modal">  
-<div class="app-header">  
-<button class="back-btn" onclick="closePhotoDetail()">&lt; 返回相簿</button>  
-<span class="app-header-title">照片详情</span>  
-<span style="font-size:11px;color:#f85149;">删除</span>  
-</div>  
-<div class="app-content">  
-<div class="detail-img-desc" id="modal-img-desc"></div>  
-<div class="detail-quote" id="modal-img-quote"></div>  
-</div>  
-<div class="home-bar" onclick="closePhotoDetail()"></div>  
-</div>  
-<div id="notes-app" class="page app-view">  
-<div class="app-header">  
-<button class="back-btn" onclick="showPage('home-screen')">&lt; 桌面</button>  
-<span class="app-header-title">备忘录</span>  
-<span style="font-size:11px;color:#58a6ff;">新建</span>  
-</div>  
-<div class="app-content" id="notes-list-content"></div>  
-<div class="home-bar" onclick="showPage('home-screen')"></div>  
-</div>  
-<div id="note-detail-modal" class="detail-modal">  
-<div class="app-header">  
-<button class="back-btn" onclick="closeNoteDetail()">&lt; 备忘录</button>  
-<span class="app-header-title" id="note-modal-title">笔记</span>  
-<span style="font-size:11px;color:#58a6ff;">完成</span>  
-</div>  
-<div class="app-content">  
-<div style="font-size:10px;color:#6e7681;margin-bottom:10px;" id="note-modal-date"></div>  
-<div style="font-size:12px;color:#c9d1d9;line-height:1.6;white-space:pre-wrap;" id="note-modal-body"></div>  
-</div>  
-<div class="home-bar" onclick="closeNoteDetail()"></div>  
-</div>  
-<div id="voice-app" class="page app-view">  
-<div class="app-header">  
-<button class="back-btn" onclick="showPage('home-screen')">&lt; 桌面</button>  
-<span class="app-header-title">语音备忘录</span>  
-<span style="font-size:11px;color:#58a6ff;">编辑</span>  
-</div>  
-<div class="app-content">  
-<div class="audio-card">  
-<div class="audio-header">  
-<span class="audio-title">回廊私语_001.m4a</span>  
-<span class="audio-time">昨天 22:08</span>  
-</div>  
-<div class="audio-progress" onclick="playAudio(this, 1)">  
-<div class="audio-bar" id="audio-bar-1"></div>  
-</div>  
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">  
-<span style="font-size:9px;color:#6e7681;">0:14 / 0:14</span>  
-<button class="audio-btn" onclick="togglePlay(1)"><svg viewBox="0 0 24 24" style="width:12px;height:12px;"><path d="M8 5v14l11-7z"/></svg></button>  
-</div>  
-<div class="audio-trans">  
-【环境音：空旷石砌走廊的急促高跟鞋脚步声、风声、衣服摩擦声】<br>  
-录音转写：“……很好，塞莱娜，你最好记住你刚才说的每一个字。谁先回头谁就承认自己在乞求——”【随后是魔杖撞击石墙的清脆脆响与一声压抑的粗重喘息】  
-</div>  
-</div>  
-<div class="audio-card">  
-<div class="audio-header">  
-<span class="audio-title">法国来信复核_草稿.m4a</span>  
-<span class="audio-time">10月18日</span>  
-</div>  
-<div class="audio-progress" onclick="playAudio(this, 2)">  
-<div class="audio-bar" id="audio-bar-2"></div>  
-</div>  
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">  
-<span style="font-size:9px;color:#6e7681;">0:08 / 0:08</span>  
-<button class="audio-btn" onclick="togglePlay(2)"><svg viewBox="0 0 24 24" style="width:12px;height:12px;"><path d="M8 5v14l11-7z"/></svg></button>  
-</div>  
-<div class="audio-trans">  
-【背景音：羊皮纸翻动沙沙声、羽毛笔尖顿在桌面的敲击】<br>  
-录音转写：“修道院那株金皮苹果在移栽前需要用恒温咒维持……她嫌普通苹果酸，真是麻烦透顶的女人。”  
-</div>  
-</div>  
-</div>  
-<div class="home-bar" onclick="showPage('home-screen')"></div>  
-</div>  
-<div id="gringotts-app" class="page app-view">  
-<div class="app-header">  
-<button class="back-btn" onclick="showPage('home-screen')">&lt; 桌面</button>  
-<span class="app-header-title">古灵阁巫师银行</span>  
-<span style="font-size:10px;color:#eab308;">私密认证</span>  
-</div>  
-<div class="app-content">  
-<div class="bank-stat">  
-<div>  
-<div style="font-size:9px;color:#8b949e;">个人专属金库 (NO.0197)</div>  
-<div style="font-size:16px;font-weight:700;color:#f0f6fc;margin-top:2px;">38,420 G. 14 S.</div>  
-</div>  
-<div style="text-align:right;">  
-<div style="font-size:9px;color:#8b949e;">家族信托额度</div>  
-<div style="font-size:12px;color:#38ef7d;margin-top:4px;">无限期授权</div>  
-</div>  
-</div>  
-<div style="font-size:11px;font-weight:600;color:#f0f6fc;margin:12px 0 6px;">最近交易明细</div>  
-<div class="bank-row">  
-<div>  
-<div style="color:#f0f6fc;">法国普罗旺斯迪沃恩修道院</div>  
-<div style="font-size:8px;color:#6e7681;">昨天 23:10 · 跨境魔法汇兑</div>  
-</div>  
-<div style="color:#f85149;font-weight:600;">-200 G.</div>  
-</div>  
-<div class="bank-row">  
-<div>  
-<div style="color:#f0f6fc;">脱凡成衣店 (Twilfitt &amp; Tatting)</div>  
-<div style="font-size:8px;color:#6e7681;">10月15日 · 高定真丝披肩加急单</div>  
-</div>  
-<div style="color:#f85149;font-weight:600;">-45 G. 8 S.</div>  
-</div>  
-<div class="bank-row">  
-<div>  
-<div style="color:#f0f6fc;">博金-博克古董店</div>  
-<div style="font-size:8px;color:#6e7681;">10月02日 · 1743年纪念币意向订金</div>  
-</div>  
-<div style="color:#38ef7d;font-weight:600;">+70 G. (退还)</div>  
-</div>  
-<div class="bank-row">  
-<div>  
-<div style="color:#f0f6fc;">文人居羽毛笔专卖</div>  
-<div style="font-size:8px;color:#6e7681;">09月28日 · 纯银雕花墨水盒</div>  
-</div>  
-<div style="color:#f85149;font-weight:600;">-12 G.</div>  
-</div>  
-</div>  
-<div class="home-bar" onclick="showPage('home-screen')"></div>  
-</div>  
-<div id="quidditch-app" class="page app-view">  
-<div class="app-header">  
-<button class="back-btn" onclick="showPage('home-screen')">&lt; 桌面</button>  
-<span class="app-header-title">斯莱特林队务中枢</span>  
-<span style="font-size:11px;color:#38bdf8;">队长</span>  
-</div>  
-<div class="app-content">  
-<div class="widget-card" style="margin-bottom:12px;">  
-<div class="widget-title">首轮对阵表 // 11月第一周</div>  
-<div style="font-size:12px;font-weight:600;color:#f0f6fc;">斯莱特林 VS 格兰芬多</div>  
-<div style="font-size:10px;color:#8b949e;margin-top:4px;">追球手战术：封锁埃德加·博恩斯的左翼切入路线。找球手汤姆·里德尔独立巡航，不参与战术合练。</div>  
-</div>  
-<div style="font-size:11px;font-weight:600;color:#f0f6fc;margin-bottom:6px;">队长批注手记</div>  
-<div class="note-item">  
-<div class="note-item-title">看台视野观测点</div>  
-<div class="note-item-snippet">斯莱特林专属贵宾包厢第二排左侧视角最佳，没有风，能遮挡雨水。吩咐家养小精灵提前放好软垫和暖手炉。（划掉：她昨天说了绝不来看比赛）</div>  
-</div>  
-<div class="note-item">  
-<div class="note-item-title">扫帚护理油调配</div>  
-<div class="note-item-snippet">银箭五号尾翼需要龙血与银粉抛光。去找斯拉格霍恩拿高纯度配方。</div>  
-</div>  
-</div>  
-<div class="home-bar" onclick="showPage('home-screen')"></div>  
-</div>  
+<div class="scroll-content">  
+<div class="profile-card">  
+<span class="card-tag">长子档案</span>  
+<div class="profile-row"><strong>姓名：</strong>瓦伦丁·扎比尼 (Valentine Zabini)</div>  
+<div class="profile-row"><strong>年龄：</strong>9岁 ｜ <strong>生日：</strong>10月24日</div>  
+<div class="profile-row"><strong>爱好：</strong>魁地奇战术推演、古董怀表拆装、独处阅览室</div>  
+<div class="profile-desc"><strong>性格：</strong>几乎完全复刻了布雷斯的冷淡与审视欲。极度注重个人边界与着装体面，自幼懂得冷眼旁观，骨子里傲慢利己，但对妹妹的无理要求有极高的包容下限。</div>  
+</div>  
+<div class="profile-card">  
+<span class="card-tag">长女档案</span>  
+<div class="profile-row"><strong>姓名：</strong>塞莱斯特·伊瑞斯·扎比尼 (Celeste Iris Zabini)</div>  
+<div class="profile-row"><strong>年龄：</strong>6岁 ｜ <strong>生日：</strong>5月17日</div>  
+<div class="profile-row"><strong>爱好：</strong>标本制作、收集精致缎带、模仿母亲泡茶</div>  
+<div class="profile-desc"><strong>性格：</strong>完美继承了伊芙的伪装天赋。外表宛如易碎温顺的小天使，说话轻声细语，实则占有欲极强且目的明确，极其擅长利用眼泪与示弱掌控庄园里所有人。</div>  
+</div>  
+<div class="q-card">  
+<div class="q-title">Q1. 两个孩子的命名源流考据</div>  
+<div class="option-list">  
+<label class="option-item" onclick="showPopup(event, 0)"><input type="checkbox"> 哥哥沿用了古老拉丁语词根，妹妹则保留了伊瑞斯母姓</label>  
+<label class="option-item" onclick="showPopup(event, 1)"><input type="checkbox"> 名字均由布雷斯亲自定夺，彻底避开了扎比尼历任继父的命名谱系</label>  
+</div>  
+</div>  
+<div class="q-card">  
+<div class="q-title">Q2. 两个孩子在闲暇时的个人爱好</div>  
+<div class="option-list">  
+<label class="option-item" onclick="showPopup(event, 2)"><input type="checkbox"> 瓦伦丁痴迷擦拭他的微型飞天扫帚，塞莱斯特在角落研磨花汁</label>  
+<label class="option-item" onclick="showPopup(event, 3)"><input type="checkbox"> 兄妹二人喜欢在主宅画廊里安静地观察拜访宾客的言行破绽</label>  
+</div>  
+</div>  
+<div class="q-card">  
+<div class="q-title">Q3. 两个孩子骨子里的性格与行为习惯</div>  
+<div class="option-list">  
+<label class="option-item" onclick="showPopup(event, 4)"><input type="checkbox"> 瓦伦丁有极度严重的洁癖，塞莱斯特习惯在想要某物时垂眸低语</label>  
+<label class="option-item" onclick="showPopup(event, 5)"><input type="checkbox"> 从不主动向旁人索要拥抱，但习惯用沉默形成隐形的情绪施压</label>  
+</div>  
+</div>  
+<div class="q-card">  
+<div class="q-title">Q4. 两个孩子日常的私下相处方式</div>  
+<div class="option-list">  
+<label class="option-item" onclick="showPopup(event, 6)"><input type="checkbox"> 塞莱斯特总在假装受委屈，而瓦伦丁明知她在演戏却依然照单全收</label>  
+<label class="option-item" onclick="showPopup(event, 7)"><input type="checkbox"> 极少发生肢体争执，擅长用最克制体面的贵族辞令互相试探底线</label>  
+</div>  
+</div>  
+<div class="q-card">  
+<div class="q-title">Q5. 两个孩子与母亲（伊芙）的相处模式</div>  
+<div class="option-list">  
+<label class="option-item" onclick="showPopup(event, 8)"><input type="checkbox"> 瓦伦丁在伊芙面前收敛所有冷漠，塞莱斯特与伊芙宛如两面镜子互照</label>  
+<label class="option-item" onclick="showPopup(event, 9)"><input type="checkbox"> 争夺母亲膝头的专属位置，是两个孩子唯一会打破体面的时刻</label>  
+</div>  
+</div>  
+<div class="q-card">  
+<div class="q-title">Q6. 两个孩子与父亲（布雷斯）的日常博弈</div>  
+<div class="option-list">  
+<label class="option-item" onclick="showPopup(event, 10)"><input type="checkbox"> 瓦伦丁与布雷斯在书房对坐宛如镜像，两人全程交流不超过三句</label>  
+<label class="option-item" onclick="showPopup(event, 11)"><input type="checkbox"> 塞莱斯特一掉眼泪，布雷斯即使看穿那是演戏也会微皱着眉妥协</label>  
+</div>  
+</div>  
+<div class="q-card">  
+<div class="q-title">Q7. 面对外人与纯血交际圈时的表现</div>  
+<div class="option-list">  
+<label class="option-item" onclick="showPopup(event, 12)"><input type="checkbox"> 瓦伦丁挂着挑不出错的疏离假笑，塞莱斯特扮演胆小怕生的小孤女</label>  
+<label class="option-item" onclick="showPopup(event, 13)"><input type="checkbox"> 绝不接受外人无分寸的触碰，迅速退至安全距离并审视对方</label>  
+</div>  
+</div>  
+<div class="q-card">  
+<div class="q-title">Q8. 两个孩子的领地意识与占有欲体现</div>  
+<div class="option-list">  
+<label class="option-item" onclick="showPopup(event, 14)"><input type="checkbox"> 任何被划入他们领地的物品，旁人触碰一下都会招致冷酷的反击</label>  
+<label class="option-item" onclick="showPopup(event, 15)"><input type="checkbox"> 塞莱斯特藏起哥哥的袖扣，瓦伦丁默许这种带有控制欲的恶作剧</label>  
+</div>  
+</div>  
+<div class="q-card">  
+<div class="q-title">Q9. 面对父母亲密接触时的反应</div>  
+<div class="option-list">  
+<label class="option-item" onclick="showPopup(event, 16)"><input type="checkbox"> 瓦伦丁默默移开目光端正仪态，塞莱斯特试图挤进两人中间抱住母亲</label>  
+<label class="option-item" onclick="showPopup(event, 17)"><input type="checkbox"> 布雷斯会毫不留情地将两个试图打扰伊芙的孩子驱逐出起居室</label>  
+</div>  
+</div>  
+<div class="q-card">  
+<div class="q-title">Q10. 未来的霍格沃茨学院分流倾向</div>  
+<div class="option-list">  
+<label class="option-item" onclick="showPopup(event, 18)"><input type="checkbox"> 毫无悬念的双斯莱特林，继续维持不合群也不沾染蠢事的作风</label>  
+<label class="option-item" onclick="showPopup(event, 19)"><input type="checkbox"> 瓦伦丁盯上了魁地奇追球手位置，塞莱斯特对禁书区古籍志在必得</label>  
+</div>  
+</div>  
+<button class="submit-btn" onclick="submitSurvey()">提交观察问卷并生成最终报告</button>  
+</div>  
+<div class="popup-mask" id="popupMask" onclick="closePopup()"></div>  
+<div class="popup-box" id="popupBox">  
+<div class="popup-nav">  
+<button class="tab-btn active" id="tabChar" onclick="switchPopupTab('char')">父亲心声</button>  
+<button class="tab-btn" id="tabBoy" onclick="switchPopupTab('boy')">哥哥发言</button>  
+<button class="tab-btn" id="tabGirl" onclick="switchPopupTab('girl')">妹妹发言</button>  
+</div>  
+<div class="popup-content" id="popupText"></div>  
+<div class="popup-tip">点击界面任意空白区域即可收起</div>  
+</div>  
+<div class="final-modal" id="finalModal">  
+<div class="final-title">札比尼庄园·综合观测归档</div>  
+<div class="final-text" id="finalText"></div>  
+<button class="close-modal" onclick="closeModal()">确认并关闭</button>  
 </div>  
 </div>  
 <script>  
-let currentPass = '';  
-const correctPass = '1216';  
-function pressKey(num) {  
-  if (currentPass.length < 4) {  
-    currentPass += num;  
-    updateDots();  
-    if (currentPass.length === 4) {  
-      setTimeout(checkPass, 150);  
-    }  
-  }  
-}  
-function clearKey() { currentPass = ''; updateDots(); }  
-function delKey() { currentPass = currentPass.slice(0, -1); updateDots(); }  
-function updateDots() {  
-  const dots = document.querySelectorAll('#pass-dots .dot');  
-  dots.forEach((dot, idx) => {  
-    if (idx < currentPass.length) dot.classList.add('filled');  
-    else dot.classList.remove('filled');  
-  });  
-}  
-function showToast(msg) {  
-  const t = document.getElementById('toast');  
-  t.innerText = msg;  
-  t.classList.add('show');  
-  setTimeout(() => t.classList.remove('show'), 1500);  
-}  
-function checkPass() {  
-  if (currentPass === correctPass) {  
-    showPage('home-screen');  
-    currentPass = '';  
-    updateDots();  
-  } else {  
-    showToast('密码错误');  
-    currentPass = '';  
-    updateDots();  
-  }  
-}  
-function quickUnlock() { showPage('home-screen'); }  
-function lockPhone() { showPage('lock-screen'); currentPass = ''; updateDots(); }  
-function showPage(pageId) {  
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));  
-  const target = document.getElementById(pageId);  
-  if (target) target.classList.add('active');  
-}  
-function openApp(appId) { showPage(appId); }  
-function switchChatTab(tab) {  
-  const msgBtn = document.getElementById('chat-tab-msg');  
-  const momBtn = document.getElementById('chat-tab-moment');  
-  const msgBox = document.getElementById('chat-list-container');  
-  const momBox = document.getElementById('chat-moment-container');  
-  if (tab === 'msg') {  
-    msgBtn.classList.add('active');  
-    momBtn.classList.remove('active');  
-    msgBox.style.display = 'block';  
-    momBox.style.display = 'none';  
-  } else {  
-    momBtn.classList.add('active');  
-    msgBtn.classList.remove('active');  
-    msgBox.style.display = 'none';  
-    momBox.style.display = 'block';  
-  }  
-}  
-const chatData = {  
-  selena: {  
-    title: 'Selena Rozier',  
-    messages: [  
-      { sender: 'other', text: '马尔福，你那种高高在上的嘴脸到底要摆给谁看？我只是合乎礼节地接受一支开场舞！', time: '昨天 21:50' },  
-      { sender: 'me', text: '合乎礼节？全场都在盯着罗齐尔家大小姐和那个法国纯血调笑。你当我是摆在宴会厅角落的古董花瓶么？', time: '昨天 21:52' },  
-      { sender: 'other', text: '恶意揣测别人让你觉得很有优越感是吗？阿布拉克萨斯，你不可理喻。', time: '昨天 21:55' },  
-      { sender: 'me', text: '我不可理喻？你若懂得哪怕一点点马尔福伴侣的体面，就不会在那条裙子上挂满招摇的珍珠！', time: '昨天 21:58' },  
-      { sender: 'other', text: '既然马尔福少爷的体面这么脆弱——那我们分手！', time: '昨天 22:01' },  
-      { sender: 'me', text: '分手就分手。罗齐尔，希望你的骨气能撑到下个月的纯血晚宴。', time: '昨天 22:02' }  
-    ],  
-    draft: '如果你敢把那条钻石手链送给别人，罗齐尔，我保证会让整个斯莱特林看清楚谁才是先反悔的疯子。顺便，天气降温了，把你的窗户关紧。'  
-  },  
-  alphard: {  
-    title: 'Alphard Black',  
-    messages: [  
-      { sender: 'other', text: '听长廊巡逻的级长说，昨晚罗齐尔红着眼睛回休息室，你一个人在拐角站了半小时像尊滴水石兽。真的吹了？', time: '昨天 23:40' },  
-      { sender: 'other', text: '听说你们在回廊吵翻了？她连你送的胸针都扔了？兄弟，要不要来三把扫帚喝两杯烈火威士忌？', time: '昨天 23:42' },  
-      { sender: 'me', text: '管好你自己的魔杖，布莱克。还有，如果再让我听见你在公共休息室胡言乱语，下场训练你就去替高尔挡游走球。', time: '今天 00:15' },  
-      { sender: 'other', text: '啧，嘴硬。你那套1743年的世界杯纪念币还想不想要了？想谈就拿好脾气来换。', time: '今天 00:18' }  
-    ]  
-  },  
-  mother: {  
-    title: '母亲 (Thalia Malfoy)',  
-    messages: [  
-      { sender: 'other', text: '阿布拉克萨斯，下个月圣芒戈的赞助名单已经拟定。我希望在随行的晚宴名单上看到塞莱娜的名字。', time: '前天 09:00' },  
-      { sender: 'other', text: '罗齐尔夫人昨天在茶会上提到了下个月的订婚宴首饰定制，阿布拉克萨斯，收敛你的傲慢。', time: '前天 09:12' },  
-      { sender: 'me', text: '我知道了，母亲。我会处理好。', time: '前天 12:40' }  
-    ]  
-  },  
-  riddle: {  
-    title: 'Tom Riddle',  
-    messages: [  
-      { sender: 'other', text: '斯派罗教授要的古代如尼文论证，周日前整理完交到级长室。别让私事耽误进度。', time: '周五 18:30' },  
-      { sender: 'me', text: '今晚就能给你。马尔福从不拖欠账目，学术也是。', time: '周五 19:10' }  
-    ]  
-  }  
-};  
-function openChatDetail(key) {  
-  const data = chatData[key];  
-  if (!data) return;  
-  document.getElementById('chat-detail-title').innerText = data.title;  
-  const container = document.getElementById('chat-messages-inner');  
-  container.innerHTML = '';  
-  const bubbleList = document.createElement('div');  
-  bubbleList.className = 'bubble-list';  
-  data.messages.forEach(m => {  
-    const b = document.createElement('div');  
-    b.className = 'bubble ' + m.sender;  
-    b.innerHTML = `<div>${m.text}</div><div class="bubble-time">${m.time}</div>`;  
-    bubbleList.appendChild(b);  
-  });  
-  container.appendChild(bubbleList);  
-  if (data.draft) {  
-    const d = document.createElement('div');  
-    d.className = 'draft-box';  
-    d.innerHTML = `<div class="draft-title">未发出的草稿:</div><div class="draft-content">${data.draft}</div>`;  
-    container.appendChild(d);  
-  }  
-  showPage('chat-detail-view');  
-}  
-const photosAll = [  
+const dialogData = [  
   {  
-    title: '温室背影',  
-    time: '10月12日',  
-    desc: '画面中是草药学第三温室。蜜金色波浪长发的女巫正挽起墨绿色丝绸袖口，低头修剪一株咬人甘蓝。一缕阳光透过满布水汽的玻璃斜射在她耳垂的天然珍珠上，光晕极其柔和。拍照角度是隔着两排高大的龙爪藤，明显是隐蔽拍摄。',  
-    quote: '独白：“笨拙得要命，连剪刀拿反了都不知道。但那天阳光下的金色，确实比马尔福庄园任何一件镀金餐具都耀眼。”'  
+    char: "“伊芙给塞莱斯特保留伊瑞斯这个姓氏时，我没有反对。那是她骨子里唯一舍不得丢掉的印记，至于瓦伦丁，他必须清楚自己代表着谁的体面。”",  
+    boy: "父亲在命名那天只看了我一眼。我知道‘瓦伦丁’意味着坚韧，但我更在意的是名字前面的扎比尼。这是庄园的权杖，我不会让任何平庸的东西玷污它哪怕一点。",  
+    girl: "母亲握着我的手在羊皮纸上写下‘伊瑞斯’的时候，眼底没有外人见到的软弱。那是只属于我们两个人的符号，哥哥想要庄园，而我只要母亲手心里留给我的名字。"  
   },  
   {  
-    title: '波斯猫与家徽',  
-    time: '9月28日',  
-    desc: '马尔福黑色的羊绒大衣凌乱地堆在长椅上，一只通体雪白、眼眸浅绿的纯种波斯猫正大喇喇地踩在大衣正中央，尖锐的小爪子勾着一枚精致的铂金领带夹，神态骄纵至极。',  
-    quote: '独白：“这只叫蕾雅的蠢猫跟它的主人一模一样，恃宠而骄，永远不知道敬畏两个字怎么写。”'  
+    char: "“那些为了遗产而堆砌的无聊姓名不配落在这个家里。我受够了虚伪的谱系，这两个小家伙只需要向我和伊芙负责。”",  
+    boy: "我翻过那些发黄的族谱，母亲以前的家族和父亲过去的继父们都太聒噪了。只有我和妹妹的羊皮纸被父亲用黑漆死死封在最高格，这样很好，干干净净。",  
+    girl: "父亲把墨水瓶移开时唇角是平的。我知道他在想什么，他讨厌虚伪的人名，我也一样。只要名字念起来能让母亲在晨起时多抱我一会儿，其他都无所谓。"  
   },  
   {  
-    title: '手腕试色草稿',  
-    time: '9月14日',  
-    desc: '一张放在天鹅绒布上的羊皮纸图样。上面是用墨水精准勾勒的白孔雀羽毛手镯设计稿，内圈手工标注着纤细的尺寸数据（精确到毫米），旁边写着“克什米尔蓝宝石，戒圈需覆极寒恒温咒，她怕热”。',  
-    quote: '独白：“预订了三个月工期。本来打算在万圣节舞会前给那个挑剔鬼套上，现在看来用不上了。”'  
+    char: "“瓦伦丁擦拭扫帚的动作比我都挑剔，至于塞莱斯特……她研磨花汁的眼神和伊芙配制无味药剂时简直是一个模子刻出来的，真是让人省心又头疼。”",  
+    boy: "魁地奇不需要冲动的横冲直撞，那只是一场空中博弈。把木柄擦到没有一丝灰尘是基本礼仪，我不喜欢杂乱无章的飞行，也不喜欢愚蠢的队友靠近我的球杆。",  
+    girl: "这些花汁如果染在丝带上，看起来就像是哭过之后揉碎的花瓣。只要我低着头把染好的缎带递给父亲，他无论在看多严肃的信件，都会把手放下来摸摸我的头发。"  
   },  
   {  
-    title: '魔药课笔记批注',  
-    time: '9月03日',  
-    desc: '一本摊开的《高级魔药制作》。某一页被画了一只神气活现的简笔波斯猫正在坩埚边吐舌头，旁边是用极漂亮的倾斜花体字写的批语：“马尔福少爷，你的火候又慢了半秒”。',  
-    quote: '独白：“狂妄自大。明明是她自己加水仙根切得太厚。真想把墨水倒在她昂贵的丝绸领口上。”'  
+    char: "“让他们在画廊里待着是最好的管教方式。学会从油画暗影里辨认哪个宾客在撒谎，比去听那些纯血说教管用得多。”",  
+    boy: "坐在第七幅画像后面刚好能看清那些客人的鞋尖。那个穿鹿皮靴的男人在提到金库时脚尖抖了三次，他在虚张声势。这种无聊的把戏，我和妹妹五岁就能看穿了。",  
+    girl: "哥哥负责记下他们说了几句假话，我只负责看他们带了什么礼物。如果是不喜欢的庸俗首饰，我就在他们转身时轻轻叹气，母亲就会微笑着替我推掉回礼。"  
+  },  
+  {  
+    char: "“瓦伦丁如果弄脏了袖口会整天不说话，塞莱斯特一掉眼泪整个宅邸的家养小精灵都在发抖。这两个孩子深谙如何用无声的手段折磨别人。”",  
+    boy: "衣服上的褶皱和污渍是对理智的侮辱。如果连袖扣都不能对齐，怎么可能在谈判里保持清醒？我不喜欢陌生人靠得太近，那种气息让我觉得极度不适。",  
+    girl: "他们总以为我低头是因为害怕，其实我只是在数自己的心跳。只要我数到第二十下还没抬头，哥哥就会把他的手帕递过来，而父亲会放下茶杯，事情就解决了。"  
+  },  
+  {  
+    char: "“不哭不闹是好事，但这意味他们在暗中谋划更大的麻烦。伊芙总说他们很乖，只有我知道他们在把庄园的仆人玩弄在股掌之间。”",  
+    boy: "大声索要那是没有教养的行为。只要我站在书房门口不离开，父亲自然会明白他的批注有逻辑漏洞。沉默才是最锋利的武器，吵闹只是弱者的本能。",  
+    girl: "我才不需要像帕金森家的小孩那样大喊大叫。我只要安静地坐在起居室的地毯上，看着母亲喜欢的花瓶发呆，不到十分钟，我想要的那条珍珠发带就会出现在手边。"  
+  },  
+  {  
+    char: "“塞莱斯特把花瓶碎片藏起来说是自己摔碎的时候，瓦伦丁居然替她顶罪。我看着他们两个演戏，仿佛看到了二十年前的我和伊芙。”",  
+    boy: "我当然知道花瓶是她故意推倒的，她只是想看新来的女仆会不会慌张。但我必须替她认下来，因为父亲审视的目光太冷，我妹妹哪怕做错事，也不需要外人来置喙。",  
+    girl: "哥哥走过来替我挡住父亲视线的时候，下颌线绷得很紧。他明知道我是装出来的害怕，但他还是照做了。在这个庄园里，除了母亲，哥哥是我最完美的盾牌。"  
+  },  
+  {  
+    char: "“他们两个在长桌两端用餐时安静得像两尊大理石雕塑。如果不是银质刀叉偶尔碰到瓷盘，我都以为他们把彼此当成了空气。”",  
+    boy: "餐桌礼仪不需要多余的废话。我指出她切牛排的角度偏差了两毫米，她回敬我红茶的温度凉了五度。这是我们交流的方式，只有蠢人才会用大笑来表达友好。",  
+    girl: "哥哥挑剔我的礼仪，我就用银勺轻轻敲他的手腕。我们不需要亲亲热热地黏在一起，只要一个眼神，我就知道他在嫌弃今天主菜里的迷迭香放得太多了。"  
+  },  
+  {  
+    char: "“瓦伦丁一进伊芙的房间，脊背就会松下来两分。而塞莱斯特……只要伊芙在场，她就会变成全英格兰最温顺的小羊羔，简直和她母亲当年骗我时一模一样。”",  
+    boy: "只有在母亲的茶室里，我才可以不戴那副冰冷的袖扣。母亲从来不要求我表现得像个无坚不摧的继承人，她会把剥好的甜柑橘放在我手心里，哪怕我不说话也懂我。",  
+    girl: "母亲摸我脸颊的手永远很轻。所有人都以为我是个软弱的受惊小鸟，只有母亲在替我梳头时会在镜子里对我笑，我们都知道彼此的温顺底下藏着怎样的爪子。"  
+  },  
+  {  
+    char: "“我每天最头疼的事，就是回房间时发现沙发被这两个小家伙占满了。伊芙总是纵容他们，但他们休想从我身边抢走伊芙哪怕一个晚上的时间。”",  
+    boy: "那是母亲的膝头，塞莱斯特已经赖在那里看了一下午的图册了。我只是过去递一本魔文笔记，顺理成章地坐在母亲身侧。父亲进来时的脸色很沉，但我并不打算挪动。",  
+    girl: "我紧紧抱着母亲的腰，谁也不能把我拉开。哥哥借着请教问题坐过来，父亲站在门口冷冷地解领带。那一刻我知道，全庄园最核心的权力就在母亲身上，而我是母亲的宝贝。"  
+  },  
+  {  
+    char: "“瓦伦丁想学我在高年级时的自保术，但他还太嫩。至于塞莱斯特，她眼眶一红我就知道我的哪根高级羽毛笔又要遭殃了。”",  
+    boy: "父亲的书房极度压抑，但他处理契约的手法确实精准无可挑剔。我坐在他对面翻看账册，虽然我们一个下午都不说话，但我正在把他所有的理智与冷血全部学到手里。",  
+    girl: "父亲太敏锐了，一般的假装根本瞒不过他的眼睛。所以我只能哭得更逼真一点，眼泪掉在羊皮纸上的瞬间，父亲就会叹气把羽毛笔递给我，他总是对母亲这一套毫无办法。"  
+  },  
+  {  
+    char: "“塞莱斯特很懂得如何拿捏我的底线。她知道我讨厌虚伪，所以她的眼泪半真半假，恰好卡在我舍不得苛责但又心知肚明的边界上。”",  
+    boy: "妹妹对父亲用眼泪战术，我从不插手。因为父亲再冷漠，只要涉及母亲和妹妹，他的天平其实早就倾斜了。看着父亲无可奈何地让步，是一件很有趣的事情。",  
+    girl: "我抓着父亲的风衣下摆，声音放得极轻极软。我知道他看穿了我的小聪明，但他最后还是伸手揉了揉我的发顶。父亲看似是局外人，但他早就被我和母亲套牢了。"  
+  },  
+  {  
+    char: "“在社交晚宴上，那些纯血家族想从他们嘴里套话无异于痴人说梦。一个冷若冰霜不接话柄，一个怯生生躲在后面，配合得天衣无缝。”",  
+    boy: "马尔福家或者帕金森家的人走过来时，脸上的笑意廉价得让人发笑。我只需要端着无酒精果饮，用父亲教我的那种居高临下的审视看着他们，三句话之内他们就会尴尬地离开。",  
+    girl: "我只要躲在哥哥身后扯着他的长袍下摆，露出红红的眼眶，那些太太们就会开始责怪客人们声音太大吓到了我。他们永远别想从我嘴里听到一句关于庄园的真话。"  
+  },  
+  {  
+    char: "“有无礼的家伙试图去摸塞莱斯特的头发，瓦伦丁直接用魔杖把对方的酒杯切成了碎块。虽然冲动了点，但没给扎比尼丢脸。”",  
+    boy: "那只戴着粗俗宝石戒指的手快碰到塞莱斯特的时候，我手里的魔咒已经念完了。我不允许任何杂质碰触我的家人，更不允许有人把我们当成随和的软柿子。",  
+    girl: "其实在那个人伸手的时候，我已经把一枚带有微毒的荆棘针捏在手心了。可惜哥哥动手太快，把酒杯弄碎了。我只能继续低下头装哭，顺便把针悄悄收回袖子里。"  
+  },  
+  {  
+    char: "“这两个小家伙对私有物的执念深得可怕，哪怕是一枚银质叉子，被他们标记了之后别人碰一下都会引发一场冷战。”",  
+    boy: "我的阅览桌，除了母亲和妹妹可以放置红茶，任何人挪动半英寸我都会立刻让小精灵换掉整张地毯。控制不了自己的领地，是无能的开端。",  
+    girl: "花园里那株白山茶是我先挑中的，女仆想剪下来插瓶，我站在走廊里看着她，一句话没说，她就吓得把剪刀丢在了地上。属于我的东西，连花瓣掉落都要由我决定。"  
+  },  
+  {  
+    char: "“瓦伦丁的袖扣盒少了一对深绿墨玉的，第二天出现在塞莱斯特的布偶熊脖子上。他甚至没去要回来，只是换了一对黑曜石的继续戴着。”",  
+    boy: "她拿走我的袖扣无非是宣示主权，让所有人都知道那是她哥哥的东西。这种幼稚的控制欲我可以纵容，毕竟她是我妹妹，总比她去拿别人的破烂要好得多。",  
+    girl: "墨玉配黑曜石太老气了，系在我的熊脖子上刚好。哥哥明知道是我拿的，但他在吃晚餐时连问都没问。他默许我的任性，就像父亲默许母亲的所有秘密一样自然。"  
+  },  
+  {  
+    char: "“我和伊芙接吻时瓦伦丁会立刻侧身看窗外，塞莱斯特却会冲过来抱住伊芙的腿不撒手。我已经让小精灵把起居室的门锁加重了三道封印。”",  
+    boy: "非礼勿视是贵族修养。父亲揽着母亲腰肢的眼神占有欲太重，我早就习惯了视而不见。但我得盯着塞莱斯特，免得她不知分寸地冲上去被父亲罚抄家规。",  
+    girl: "凭什么父亲每天都要霸占母亲！我才不管什么封印，我一听到声音就会去敲门喊妈妈。只要母亲推开父亲走出来抱我，这场争夺战就是我赢了。"  
+  },  
+  {  
+    char: "“伊芙靠在我怀里睡着时，他们两个连呼吸都放轻了。虽然平日里像两个小刺猬，但至少在护着伊芙这件事上，他们和我站在同一条线上。”",  
+    boy: "父亲给母亲披上毛毯的时候动作很轻，我和妹妹在壁炉边悄悄把书合上。我们都不想吵醒母亲，那是全庄园最安静温和的时刻，哪怕父亲我也勉强承认他的地位。",  
+    girl: "我轻手轻脚地把垫子推到母亲脚边。父亲坐在沙发扶手旁冷冷看着我，但这一次他没赶我走。我们都在守着母亲，这是我们家唯一的默契。"  
+  },  
+  {  
+    char: "“如果分院帽敢把他们扔进格兰芬多，我可能会怀疑那顶帽子彻底烂掉了。他们骨子里的算计与利己，除了斯莱特林无处可去。”",  
+    boy: "分院仪式只是一道手续。绿色的银丝长袍早就在庄园里做好了尺寸，我不会去争当什么出风头的救世主，我要的是掌控斯莱特林内部所有的资源和话语权。",  
+    girl: "分院帽碰到我头发的一瞬间就会喊出那个名字的。我会在斯莱特林找到最安静的单人扶手椅，像母亲当年一样，温温柔柔地看着那些自以为是的傻子争来斗去。"  
+  },  
+  {  
+    char: "“霍格沃茨那些老教授们有得受了。一个在赛场上玩弄心理战术的追球手，一个在图书馆里不动声色翻阅危险毒咒的小姑娘，这简直是灾难。”",  
+    boy: "追球手的位置只是为了观察整场比赛的走势，掌控飞行节奏很有趣。至于魁地奇奖杯，只要扎比尼想要，那它就只能留在地窖的展示柜里。",  
+    girl: "禁书区的锁对我来说根本不是问题，母亲教我的古籍拆解法连最古老的封印都能解开。那些珍贵的知识藏在暗处才好看，我会在所有人之前找到它们。"  
   }  
 ];  
-const photosDel = [  
-  {  
-    title: '碎裂的珍珠',  
-    time: '昨天 23:55 [已移至废纸篓]',  
-    desc: '斯莱特林地窖阴暗石板地面上的特写。一枚原本属于舞会礼服上的天然海水珍珠滚落在石缝间，表面沾染了一点泥灰，反衬着冷冽的月光。',  
-    quote: '删除备注：“在黑暗里弯腰捡起来的瞬间，我就该知道自己有多可笑。既然你随手扔掉，我也没必要留着。”（点击恢复按钮无效，但保留在缓存中）'  
-  },  
-  {  
-    title: '舞会合影裁切片',  
-    time: '昨天 23:58 [已移至废纸篓]',  
-    desc: '原本是一张去年圣诞舞会的双人合影，画面被粗暴地用魔咒切割裁开，只剩下一截被修长手指紧紧握住的细白手腕，以及手腕上那条泛着银光的山楂木魔杖握柄。',  
-    quote: '删除备注：“她说分手的眼神很认真。好极了，那就彻底切干净。”'  
+  
+let curIdx = 0;  
+let checkedCount = 0;  
+  
+function showPopup(e, idx) {  
+  curIdx = idx;  
+  const cb = e.currentTarget.querySelector('input[type="checkbox"]');  
+  if (e.target !== cb) {  
+    cb.checked = !cb.checked;  
   }  
-];  
-function switchAlbumTab(tab) {  
-  const allBtn = document.getElementById('album-tab-all');  
-  const delBtn = document.getElementById('album-tab-del');  
-  if (tab === 'all') {  
-    allBtn.classList.add('active');  
-    delBtn.classList.remove('active');  
-    renderAlbum(photosAll, false);  
+  updateProgress();  
+  switchPopupTab('char');  
+  document.getElementById('popupMask').style.display = 'block';  
+  document.getElementById('popupBox').style.display = 'flex';  
+}  
+  
+function updateProgress() {  
+  const cbs = document.querySelectorAll('.option-list input[type="checkbox"]');  
+  let checked = 0;  
+  cbs.forEach(c => { if(c.checked) checked++; });  
+  checkedCount = checked;  
+  document.getElementById('progressIndicator').innerText = `进度: ${Math.min(checked, 10)} / 10`;  
+}  
+  
+function switchPopupTab(role) {  
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));  
+  const textEl = document.getElementById('popupText');  
+  const d = dialogData[curIdx];  
+  if(role === 'char') {  
+    document.getElementById('tabChar').classList.add('active');  
+    textEl.innerText = d.char;  
+  } else if(role === 'boy') {  
+    document.getElementById('tabBoy').classList.add('active');  
+    textEl.innerText = d.boy;  
   } else {  
-    delBtn.classList.add('active');  
-    allBtn.classList.remove('active');  
-    renderAlbum(photosDel, true);  
+    document.getElementById('tabGirl').classList.add('active');  
+    textEl.innerText = d.girl;  
   }  
 }  
-function renderAlbum(list, isDel) {  
-  const container = document.getElementById('album-grid-content');  
-  container.innerHTML = '';  
-  list.forEach((item, idx) => {  
-    const card = document.createElement('div');  
-    card.className = 'photo-card';  
-    card.onclick = () => openPhotoDetail(item);  
-    card.innerHTML = `<div class="photo-thumb">[画面描述]<br>${item.title}</div><div class="photo-meta">${item.time}</div>`;  
-    container.appendChild(card);  
-  });  
+  
+function closePopup() {  
+  document.getElementById('popupMask').style.display = 'none';  
+  document.getElementById('popupBox').style.display = 'none';  
 }  
-function openPhotoDetail(item) {  
-  document.getElementById('modal-img-desc').innerHTML = `<strong>【画面内容】</strong><br>${item.desc}`;  
-  document.getElementById('modal-img-quote').innerText = item.quote;  
-  document.getElementById('photo-detail-modal').classList.add('active');  
+  
+function submitSurvey() {  
+  const text = `已归档【瓦伦丁】与【塞莱斯特】的完整行为观测记录。两个孩子完美承袭了扎比尼家族的清醒冷感与伊瑞斯血统的深层伪装。在漫长的婚姻与岁月沉淀中，庄园筑起了坚不可摧的壁垒。布雷斯掌控着全局的冷眼守护，伊芙以至纯的假面包容着内在的偏执，两个新生的种子正以令人惊叹的优雅姿态，在这座古老宅邸中悄然绽放。`;  
+  document.getElementById('finalText').innerText = text;  
+  document.getElementById('finalModal').style.display = 'block';  
+  document.getElementById('popupMask').style.display = 'block';  
 }  
-function closePhotoDetail() { document.getElementById('photo-detail-modal').classList.remove('active'); }  
-const notesData = [  
-  {  
-    title: 'S.R. 观察琐记（严禁外传）',  
-    date: '10月20日 01:14',  
-    body: '1. 极其讨厌南瓜汁的黏腻甜味，但如果加两滴薄荷汁就能勉强喝完。\n2. 经期通常在每月下旬（具体为22-26日），脾气比平时暴躁三倍，极度畏寒，喜欢把手伸进别人的大衣口袋取暖。这次刚好撞上舞会，她根本就是在借题发挥。\n3. 吵架时瞳孔会因为充血变成极深的暗紫色，说出越恶毒的话，指甲抠手心的力度就越深。\n4. 吃软不吃硬。如果当时我低头吻她，她大概在三秒内就会消气。但我没有。马尔福该死的自尊心。'  
-  },  
-  {  
-    title: '关于迪沃恩金皮苹果引种契约',  
-    date: '10月17日 16:30',  
-    body: '法国修道院那帮贪婪的修士要求加价15%。他们清楚全欧洲只有诺德家和我想要这棵树。老诺德是拿去摆谱，我是因为某人随口抱怨过霍格沃茨的水果没有阳光的香气。\n必须在十一月中旬前完成温室移栽阵法布设。这笔钱绝不能走马尔福家族公账，塔利亚母亲会盘问到底。'  
-  },  
-  {  
-    title: '决斗俱乐部实战策略与人员评估',  
-    date: '10月05日 20:00',  
-    body: '塞普蒂默斯·韦斯莱的缴械咒直来直去，容易预判。\n里德尔的无声咒出杖轨迹依然隐藏得很好。需要多注意他的变向魔力震荡。\n塞莱娜的防护咒施法姿态过于讲究华丽，在第二段弧线时有0.3秒的施法停顿空隙——提醒过她三次，完全不听。如果她在正式比赛遇上强攻手，必须有人替她把空档补上。'  
-  },  
-  {  
-    title: '草稿：致罗齐尔先生的致意信（未寄出）',  
-    date: '9月22日 14:15',  
-    body: '尊敬的罗齐尔先生：\n关于您在信中提及的两家联合在诺曼底购置庄园的提议，我认为时机尚未成熟。至于您提到塞莱娜近期在学校的学业与生活，请您放心，斯莱特林会给予她应有的体面与庇护。\n（后半段被重重划掉：事实上她刚因为一条打翻的药水和我冷战了整整四天，您宠出来的女儿简直不可理喻。）'  
-  }  
-];  
-function renderNotes() {  
-  const container = document.getElementById('notes-list-content');  
-  container.innerHTML = '';  
-  notesData.forEach((note, idx) => {  
-    const item = document.createElement('div');  
-    item.className = 'note-item';  
-    item.onclick = () => openNoteDetail(note);  
-    item.innerHTML = `<div class="note-item-title">${note.title}</div><div class="note-item-snippet">${note.body.replace(/\n/g, ' ')}</div>`;  
-    container.appendChild(item);  
-  });  
+  
+function closeModal() {  
+  document.getElementById('finalModal').style.display = 'none';  
+  document.getElementById('popupMask').style.display = 'none';  
 }  
-function openNoteDetail(note) {  
-  document.getElementById('note-modal-title').innerText = note.title;  
-  document.getElementById('note-modal-date').innerText = note.date;  
-  document.getElementById('note-modal-body').innerText = note.body;  
-  document.getElementById('note-detail-modal').classList.add('active');  
-}  
-function closeNoteDetail() { document.getElementById('note-detail-modal').classList.remove('active'); }  
-let playInterval = null;  
-function togglePlay(id) {  
-  const bar = document.getElementById('audio-bar-' + id);  
-  if (playInterval) {  
-    clearInterval(playInterval);  
-    playInterval = null;  
-    bar.style.width = '0%';  
-    return;  
-  }  
-  let progress = 0;  
-  playInterval = setInterval(() => {  
-    progress += 5;  
-    if (progress > 100) {  
-      clearInterval(playInterval);  
-      playInterval = null;  
-      bar.style.width = '0%';  
-    } else {  
-      bar.style.width = progress + '%';  
-    }  
-  }, 100);  
-}  
-function playAudio(elem, id) { togglePlay(id); }  
-window.onload = function() {  
-  renderAlbum(photosAll, false);  
-  renderNotes();  
-};  
 </script>  
 </body>  
 </html>  
